@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/nav";
-import { Contact } from "@/components/contact";
+import { StandaloneContact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <><SmoothScroll /><Nav /><main><Contact standalone /></main><Footer /></>;
+  return <><SmoothScroll /><Nav /><main><StandaloneContact /></main><Footer /></>;
 }

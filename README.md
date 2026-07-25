@@ -48,7 +48,7 @@ static `out/` directory automatically.
 
 ## Important
 
-- Replace `TODO_WHATSAPP_NUMBER` in `lib/utils.ts` before launch promotion.
+- The WhatsApp CTA is configured in `lib/utils.ts`.
 - Confirm that `hello@aruptechnologies.com` is active.
 - GitHub Pages has no server runtime. The contact form opens a prefilled email
   draft; server actions and API routes are not supported by this deployment.

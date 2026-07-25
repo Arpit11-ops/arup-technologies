@@ -85,11 +85,16 @@ function ServiceVideo({ service, active, priority = false }: { service: Service;
         loop
         muted
         playsInline
-        preload={priority ? "auto" : "metadata"}
+        preload={active ? "metadata" : "none"}
         aria-label={`${service.name} capability film`}
         className="absolute inset-0 h-full w-full object-cover"
       >
-        <source src={assetPath(VIDEO_PATHS[service.slug])} type="video/mp4" />
+        {active && (
+          <source
+            src={assetPath(VIDEO_PATHS[service.slug])}
+            type="video/mp4"
+          />
+        )}
       </video>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,.12),transparent_48%,rgba(10,10,10,.78))]" />
       <div className="absolute inset-0 ring-1 ring-inset ring-bone/16" />
@@ -244,6 +249,10 @@ export function ServicesCylinder() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const desktop = useDesktopViewport();
+  const cylinderInView = useInView(sectionRef, {
+    margin: "300px 0px 300px 0px",
+    amount: 0.01,
+  });
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const progress = useSpring(scrollYProgress, { stiffness: 105, damping: 28, mass: 0.32 });
   const activeService = SERVICES[activeIndex];
@@ -310,7 +319,17 @@ export function ServicesCylinder() {
               <div className="relative min-w-0 [perspective:1100px]">
                 <div className="absolute inset-0 [transform-style:preserve-3d]">
                   {SERVICES.map((service, index) => (
-                    <CylinderCard key={service.slug} service={service} index={index} progress={progress} active={desktop && index === activeIndex} />
+                    <CylinderCard
+                      key={service.slug}
+                      service={service}
+                      index={index}
+                      progress={progress}
+                      active={
+                        desktop &&
+                        cylinderInView &&
+                        index === activeIndex
+                      }
+                    />
                   ))}
                 </div>
               </div>

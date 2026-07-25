@@ -15,9 +15,9 @@ type Props = {
 };
 
 const VISUALS = [
-  { src: assetPath("/generated/hero-systems.png"), position: "72% center" },
-  { src: assetPath("/generated/capability-wall.png"), position: "center" },
-  { src: assetPath("/generated/device-system.png"), position: "center" },
+  { src: assetPath("/generated/hero-systems.webp"), position: "72% center" },
+  { src: assetPath("/generated/capability-wall.webp"), position: "center" },
+  { src: assetPath("/generated/device-system.webp"), position: "center" },
 ] as const;
 
 export function ServiceDetail({ service, index, dark, reverse }: Props) {

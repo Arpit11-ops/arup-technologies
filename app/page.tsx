@@ -3,7 +3,7 @@ import { Hero } from "@/components/hero";
 import { Services } from "@/components/services";
 import { Process } from "@/components/process";
 import { Why } from "@/components/why";
-import { Contact } from "@/components/contact";
+import { EmbeddedContact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
@@ -21,7 +21,7 @@ export default function Home() {
         <Services />
         <Process />
         <Why />
-        <Contact />
+        <EmbeddedContact />
       </main>
       <Footer />
     </>

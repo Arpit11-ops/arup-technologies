@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import {
   motion,
   useReducedMotion,
@@ -58,9 +60,18 @@ export function Process() {
               <motion.h2 {...titleReveal} className="max-w-[11ch] text-balance text-[clamp(2.8rem,5.8vw,5.4rem)] font-black leading-[0.91] tracking-[-0.04em] motion-safe:lg:text-[min(clamp(2.8rem,5.8vw,5.4rem),10svh)]">
                 One clear route from idea to scale.
               </motion.h2>
-              <motion.p {...copyReveal} className="max-w-[48ch] text-[16px] leading-[1.6] text-bone/65 lg:justify-self-end">
-                You see the work while it is happening. Decisions stay close to the people building, and every stage ends with something concrete.
-              </motion.p>
+              <motion.div {...copyReveal} className="max-w-[48ch] lg:justify-self-end">
+                <p className="text-[16px] leading-[1.6] text-bone/65">
+                  You see the work while it is happening. Decisions stay close to the people building, and every stage ends with something concrete.
+                </p>
+                <Link
+                  href="/how-we-work"
+                  className="group mt-6 inline-flex min-h-11 items-center gap-3 text-[13px] font-bold text-bone transition-colors hover:text-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+                >
+                  See the full working system
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </motion.div>
             </div>
 
             <div className="relative mt-20 motion-safe:lg:mt-[clamp(2rem,8svh,5rem)]">

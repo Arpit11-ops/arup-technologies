@@ -4,7 +4,7 @@ export function cn(...inputs: ClassValue[]) {
   return clsx(inputs);
 }
 
-export const WHATSAPP_NUMBER = "TODO_WHATSAPP_NUMBER";
+export const WHATSAPP_NUMBER = "918950621169";
 
 function encodeWhatsAppUrl(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

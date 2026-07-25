@@ -27,7 +27,7 @@ export function ServicesHero() {
 
   return (
     <section id="top" className="signal-grain relative min-h-[calc(100svh-72px)] overflow-hidden bg-onyx text-bone">
-      <Image src={assetPath("/generated/capability-wall.png")} alt="Six connected Arup digital capabilities" fill priority sizes="100vw" className="object-cover object-center opacity-78" />
+      <Image src={assetPath("/generated/capability-wall.webp")} alt="Six connected Arup digital capabilities" fill priority fetchPriority="high" sizes="100vw" className="object-cover object-center opacity-78" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,#0a0a0a_0%,rgba(10,10,10,.94)_50%,rgba(10,10,10,.24)_100%)]" />
       <RouteSignal className="route-glow absolute right-[-4%] top-[18%] hidden h-40 w-[48vw] text-ember lg:block" />
 

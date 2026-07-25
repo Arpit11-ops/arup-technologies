@@ -1,38 +1,62 @@
 "use client";
 
 import { useEffect } from "react";
-import Lenis from "lenis";
 
 /**
- * Smooth-scroll baseline that ties sections together with light inertia.
- * Disabled entirely when the user prefers reduced motion — native scroll then.
+ * Smooth scrolling is a progressive desktop enhancement. Loading Lenis after
+ * the browser is idle keeps it out of the critical mobile path and avoids a
+ * permanent animation loop on touch devices or data-saving connections.
  */
 export function SmoothScroll() {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    const desktopPointer = window.matchMedia(
+      "(min-width: 1024px) and (hover: hover) and (pointer: fine)",
+    ).matches;
+    const connection = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean };
+      }
+    ).connection;
 
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || !desktopPointer || connection?.saveData) return;
 
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t: number) => 1 - Math.pow(1 - t, 3),
-      // Do not lock touch — mobile momentum stays native.
-      smoothWheel: true,
-      touchMultiplier: 1,
-    });
+    let cancelled = false;
+    let cleanup = () => {};
 
-    let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
+    const start = async () => {
+      const { default: Lenis } = await import("lenis");
+      if (cancelled) return;
+
+      const lenis = new Lenis({
+        duration: 1.05,
+        easing: (t: number) => 1 - Math.pow(1 - t, 3),
+        smoothWheel: true,
+        touchMultiplier: 1,
+        autoRaf: true,
+      });
+
+      cleanup = () => lenis.destroy();
     };
-    raf = requestAnimationFrame(loop);
+
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (
+        callback: IdleRequestCallback,
+        options?: IdleRequestOptions,
+      ) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    const idleId = idleWindow.requestIdleCallback
+      ? idleWindow.requestIdleCallback(() => void start(), { timeout: 1800 })
+      : window.setTimeout(() => void start(), 900);
 
     return () => {
-      cancelAnimationFrame(raf);
-      lenis.destroy();
+      cancelled = true;
+      if (idleWindow.cancelIdleCallback) idleWindow.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId);
+      cleanup();
     };
   }, []);
 

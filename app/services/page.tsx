@@ -3,7 +3,7 @@ import { Nav } from "@/components/nav";
 import { ServicesHero } from "@/components/services-hero";
 import { ServicesCylinder } from "@/components/services-cylinder";
 import { ServicesTransition } from "@/components/services-transition";
-import { Contact } from "@/components/contact";
+import { EmbeddedContact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
@@ -22,7 +22,7 @@ export default function ServicesPage() {
         <ServicesHero />
         <ServicesCylinder />
         <ServicesTransition />
-        <Contact />
+        <EmbeddedContact />
       </main>
       <Footer />
     </>

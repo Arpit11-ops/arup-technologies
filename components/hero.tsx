@@ -20,10 +20,11 @@ export function Hero() {
   return (
     <section id="top" className="signal-grain relative min-h-[calc(100svh-72px)] overflow-hidden bg-onyx text-bone">
       <Image
-        src={assetPath("/generated/hero-systems.png")}
+        src={assetPath("/generated/hero-systems.webp")}
         alt="Arup capability study showing a connected digital product system"
         fill
         priority
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover object-[62%_center] opacity-88"
       />
@@ -32,18 +33,16 @@ export function Hero() {
 
       <div className="relative mx-auto grid min-h-[calc(100svh-72px)] max-w-[1440px] items-end gap-10 px-5 pb-8 pt-10 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(460px,1.1fr)] lg:px-12 lg:pb-10 lg:pt-12">
         <div className="relative z-20 max-w-[760px]">
-          <motion.div {...reveal(0)}>
-            <WordReveal
-              lines={[
-                [{ text: "One team for" }],
-                [{ text: "the entire" }],
-                [{ text: "digital stack.", accent: true }],
-              ]}
-              startDelay={0}
-              stagger={0.032}
-              className="text-balance text-[min(clamp(3.25rem,7vw,5.5rem),12.5svh)] font-black leading-[0.88] tracking-[-0.04em] text-bone"
-            />
-          </motion.div>
+          <WordReveal
+            lines={[
+              [{ text: "One team for" }],
+              [{ text: "the entire" }],
+              [{ text: "digital stack.", accent: true }],
+            ]}
+            startDelay={0}
+            stagger={0.032}
+            className="text-balance text-[min(clamp(3.25rem,7vw,5.5rem),12.5svh)] font-black leading-[0.88] tracking-[-0.04em] text-bone"
+          />
 
           <motion.div {...reveal(0.1)} className="mt-7 grid gap-6 border-t border-bone/20 pt-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
             <p className="max-w-[48ch] text-pretty text-[16px] leading-[1.55] text-bone/72 sm:text-[18px]">

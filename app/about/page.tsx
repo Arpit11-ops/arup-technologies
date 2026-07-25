@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/nav";
 import { AboutContent } from "@/components/about-content";
-import { Contact } from "@/components/contact";
+import { EmbeddedContact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <><SmoothScroll /><Nav /><main><AboutContent /><Contact /></main><Footer /></>;
+  return <><SmoothScroll /><Nav /><main><AboutContent /><EmbeddedContact /></main><Footer /></>;
 }

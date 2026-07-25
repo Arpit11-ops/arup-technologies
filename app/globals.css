@@ -74,6 +74,24 @@ textarea {
   display: none;
 }
 
+.capability-donor-gallery {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .capability-donor-thumb:hover {
+    z-index: 3;
+    transform: translateY(-8px) scale(1.1);
+  }
+
+  .capability-donor-thumb:hover + .capability-donor-thumb,
+  .capability-donor-thumb:has(+ .capability-donor-thumb:hover) {
+    z-index: 2;
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
 .mask-fade-bottom {
   -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
@@ -114,5 +132,9 @@ textarea {
 
   video {
     display: none;
+  }
+
+  .capability-donor-thumb {
+    transform: none !important;
   }
 }

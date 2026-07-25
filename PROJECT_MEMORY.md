@@ -33,6 +33,30 @@ when cloned elsewhere.
   mobile uses an expandable Services group, the WhatsApp CTA follows the Ember
   pill treatment, and `public/brand/logo-transparent.png` removes the baked-in
   white logo background.
+- About redesigned locally on 2026-07-24: an asymmetric image-led hero, a
+  cinematic three-stage belief sequence using honest capability-study crops,
+  and one connected Bengaluru/Delhi NCR operating map replace the earlier
+  split hero, uniform belief rows, and location cards. The belief timeline
+  directly adapts Aura's free component `6F4FB` (component-library MCP id
+  `396`): centered scroll progress, alternating steps, nodes, and staged
+  reveals. The capability explorer adapts `69437` (id `1081`) for the
+  data-driven cross-fade and `AA717A` (id `843`) for the perspective thumbnail
+  rail. The operating map adapts `300F6A4` (id `221`) for its responsive routed
+  topology and `737C88` (id `1747`) for the central network glyph.
+  Desktop/mobile browser checks pass with no console warnings or horizontal
+  overflow. The GitHub Pages base-path production build also passes. Not yet
+  deployed.
+- Contact redesigned locally on 2026-07-25. The standalone route directly
+  adapts Aura `1B7D6F` (MCP id `1777`) for its oversized hero/channel grid,
+  `41B4AD` (id `151`) for service and goal selection, `320EFD` (id `678`) for
+  the responsive inquiry structure, and `B023783` (id `1826`) for the closing
+  contact-status bar. The homepage's embedded contact section is unchanged.
+  The static `mailto:` behavior is preserved. Production build, all three
+  Impeccable scans, and desktop/mobile browser checks pass. Not yet deployed.
+- Favicons added on 2026-07-22: a compact Onyx/Bone geometric "A" mark with one
+  Ember triangular accent. The icon set is available through Next's `app/`
+  metadata conventions and mirrored under `public/brand/`; metadata and the
+  web app manifest use base-path-safe URLs.
 - Final Services refinements: rotating cards never use blur; their vertical
   spacing is viewport-relative so inactive cards do not intersect the active
   card; the card title sits over a restrained dark header wash. The Ember
@@ -67,7 +91,7 @@ when cloned elsewhere.
 
 ## Known launch items
 
-1. Replace `TODO_WHATSAPP_NUMBER` in `lib/utils.ts`.
+1. WhatsApp CTA configured in `lib/utils.ts` on 2026-07-25.
 2. Confirm `hello@aruptechnologies.com` is an active mailbox.
 3. Add a static-form provider or change hosting if submissions must be stored.
 4. Add testimonials only when real, approved quotes are available.

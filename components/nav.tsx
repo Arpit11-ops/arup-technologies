@@ -40,11 +40,10 @@ export function Nav() {
           className="flex h-12 w-[148px] items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-4 focus-visible:ring-offset-bone sm:w-[166px]"
         >
           <Image
-            src={assetPath("/brand/logo-transparent.png")}
+            src={assetPath("/brand/logo-transparent.webp")}
             alt=""
             width={166}
             height={55}
-            priority
             sizes="(min-width: 640px) 166px, 148px"
             className="h-auto w-full object-contain"
           />
@@ -98,7 +97,7 @@ export function Nav() {
           </div>
 
           {pageLinks.map((link) => {
-            const active = link.href !== "/#process" && pathname === link.href;
+            const active = pathname === link.href;
             return (
               <Link
                 key={link.href}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { BELIEFS } from "@/lib/content";
 import { MOTION_MEDIA } from "@/lib/media";
 import { assetPath } from "@/lib/utils";
+import { DeferredVideo } from "./deferred-video";
 
 const cardClass =
   "relative h-[380px] overflow-hidden rounded-2xl border border-bone/12 bg-slate/55 sm:h-[460px]";
@@ -44,17 +45,10 @@ export function Why() {
                 sizes="(min-width: 768px) 33vw, calc(100vw - 32px)"
                 className="object-cover"
               />
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                aria-hidden="true"
+              <DeferredVideo
+                src={MOTION_MEDIA.why}
                 className="relative z-10 block h-full w-full object-cover"
-              >
-                <source src={MOTION_MEDIA.why} type="video/mp4" />
-              </video>
+              />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-b from-transparent to-[#111112]" />
             </div>
             <div className="flex flex-1 items-center justify-start p-6 sm:p-8">
