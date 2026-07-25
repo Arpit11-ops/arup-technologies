@@ -67,7 +67,7 @@ when cloned elsewhere.
   Services route plus all six MP4 assets were verified publicly.
 - The local development server was stopped on 2026-07-18 at the user's request;
   port 3000 was confirmed released.
-- GitHub Pages URL: `https://arpit11-ops.github.io/arup-technologies/`.
+- Production URL: `https://aruptechnologies.com/`.
 - Repository: `https://github.com/Arpit11-ops/arup-technologies`.
 - Deployment workflow: `.github/workflows/deploy-pages.yml`.
 - Every push to `main` deploys automatically.
@@ -75,8 +75,8 @@ when cloned elsewhere.
 ## Hosting rules
 
 - The site uses Next.js static export. There is no runtime server.
-- Keep `output: "export"`, `trailingSlash`, and the Pages base-path handling in
-  `next.config.ts` unless hosting changes.
+- Keep `output: "export"` and `trailingSlash`. The custom domain is served from
+  `/`, so production builds must leave `NEXT_PUBLIC_BASE_PATH` empty.
 - Use `assetPath()` from `lib/utils.ts` for public asset URLs.
 - The contact form validates locally and opens a prefilled email draft.
 - Do not add server actions or API routes while deploying to GitHub Pages.

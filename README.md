@@ -6,7 +6,7 @@ automation.
 
 ## Links
 
-- Live: https://arpit11-ops.github.io/arup-technologies/
+- Live: https://aruptechnologies.com/
 - Repository: https://github.com/Arpit11-ops/arup-technologies
 - Persistent handoff: [PROJECT_MEMORY.md](PROJECT_MEMORY.md)
 
@@ -36,10 +36,10 @@ Standard local export:
 pnpm build
 ```
 
-GitHub Pages-compatible export:
+Custom-domain GitHub Pages export:
 
 ```powershell
-$env:NEXT_PUBLIC_BASE_PATH='/arup-technologies'
+$env:NEXT_PUBLIC_BASE_PATH=''
 pnpm build
 ```
 
