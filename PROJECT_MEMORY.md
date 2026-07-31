@@ -116,3 +116,18 @@ historical context; inspect current code before treating an item as unfinished.
 The local dev server is intentionally stopped.
 
 Last verified: 2026-07-18.
+
+## Local work update (2026-07-31)
+
+Home now has an image-led Selected Work section and the static export includes
+`/work`. Both follow the approved Impeccable “Project Relay” direction (seed
+`e8e54f33`). The work set contains NoMoreChemFear, PICL, Content Studio, grouped
+Campaign Creative, and Beosam. Beosam is accurately labeled as ongoing Shopify
+maintenance for a store built by another team. The owner confirmed permission
+to display this work publicly. This update is implemented locally and still
+requires deployment.
+
+The same local update was refined after viewport review: Home now uses an
+expandable desktop project gallery whose active panel reveals the complete
+image, while `/work` renders all website and campaign media from their real
+dimensions instead of shared crop ratios.

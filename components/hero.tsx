@@ -63,7 +63,7 @@ export function Hero() {
               Talk on WhatsApp
             </MagneticAnchor>
             <MotionAnchor
-              href="#services"
+              href="#selected-work"
               className="group inline-flex h-13 items-center justify-center gap-2 rounded-[4px] border border-bone/35 px-7 text-[14px] font-bold text-bone transition-colors hover:border-bone hover:bg-bone hover:text-onyx focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bone"
             >
               Explore our work
