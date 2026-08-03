@@ -7,7 +7,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 export const metadata: Metadata = {
   title: "Work | Arup Technologies",
   description:
-    "Selected websites, Shopify operations, product systems, and campaign work by Arup Technologies.",
+    "Explore 13 website, software, Shopify operations, and campaign projects by Arup Technologies.",
 };
 
 export default function WorkPage() {

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { WORK_PROJECTS, type WorkProject } from "@/lib/work";
@@ -9,91 +10,132 @@ import { assetPath, cn } from "@/lib/utils";
 import { motionEase, useMotionReady, useScrollReveal } from "./motion-primitives";
 import { RouteSignal } from "./route-signal";
 
+type WorkFilter = "All work" | WorkProject["group"];
+
+const FILTERS: WorkFilter[] = [
+  "All work",
+  "Websites",
+  "Software",
+  "Marketing",
+  "Commerce operations",
+];
+
 export function WorkContent() {
+  const [activeFilter, setActiveFilter] = useState<WorkFilter>("All work");
   const reduced = useReducedMotion();
   const shouldAnimate = useMotionReady() && !reduced;
-  const leadProject = WORK_PROJECTS[0];
-  const leadMedia = leadProject.media[0];
+
+  const visibleProjects = useMemo(
+    () =>
+      activeFilter === "All work"
+        ? WORK_PROJECTS
+        : WORK_PROJECTS.filter((project) => project.group === activeFilter),
+    [activeFilter],
+  );
 
   return (
     <>
-      <section className="relative overflow-hidden bg-onyx text-bone">
-        <RouteSignal className="route-glow absolute right-[-4rem] top-[12%] h-36 w-[min(48vw,640px)] text-ember opacity-75" />
-        <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-16 sm:px-8 lg:px-12 lg:pb-14 lg:pt-20">
-          <div className="grid min-h-[calc(100svh-76px)] content-end gap-12 lg:grid-cols-[minmax(0,.68fr)_minmax(34rem,1.32fr)] lg:items-end">
-            <motion.div
-              initial={shouldAnimate ? { opacity: 0, y: 30, filter: "blur(8px)" } : false}
-              animate={shouldAnimate ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
-              transition={{ duration: 0.8, ease: motionEase }}
-              className="relative z-10"
-            >
-              <h1 className="max-w-[9ch] text-balance text-[clamp(3.6rem,7.6vw,6rem)] font-black leading-[0.86] tracking-[-0.04em]">
-                Work that moved something real.
-              </h1>
-              <div className="mt-8 border-t border-bone/18 pt-5">
-                <p className="max-w-[43ch] text-pretty text-[16px] leading-[1.6] text-bone/72 sm:text-[18px]">
-                  Websites, commerce, product systems, and campaigns. Every project is labeled with the role Arup actually played.
-                </p>
-                <a
-                  href="#nomorechemfear"
-                  className="mt-7 inline-flex min-h-11 items-center gap-3 text-[13px] font-bold text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"
-                >
-                  Enter the work
-                  <ArrowDownRight className="h-4 w-4 text-ember" />
-                </a>
-              </div>
-            </motion.div>
+      <section className="signal-spotlight-light relative overflow-hidden bg-bone text-onyx">
+        <RouteSignal className="absolute right-[-7rem] top-[20%] h-36 w-[min(52vw,720px)] text-ember opacity-65" />
+        <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-20 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24 lg:pt-28">
+          <motion.p
+            initial={shouldAnimate ? { opacity: 0, y: 16 } : false}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.55, ease: motionEase }}
+            className="text-[11px] font-black uppercase tracking-[0.2em] text-ember"
+          >
+            Complete work archive / 13 projects
+          </motion.p>
 
-            <motion.div
-              initial={shouldAnimate ? { opacity: 0, x: 40, clipPath: "inset(0 0 0 22%)" } : false}
-              animate={shouldAnimate ? { opacity: 1, x: 0, clipPath: "inset(0 0 0 0%)" } : undefined}
-              transition={{ duration: 0.95, delay: 0.08, ease: motionEase }}
-              className="overflow-hidden border border-bone/12 bg-slate"
+          <motion.h1
+            initial={shouldAnimate ? { opacity: 0, y: 34, filter: "blur(8px)" } : false}
+            animate={shouldAnimate ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
+            transition={{ duration: 0.8, delay: 0.05, ease: motionEase }}
+            className="relative mt-8 max-w-[11ch] text-balance text-[clamp(4.2rem,10.5vw,9.5rem)] font-black leading-[0.82] tracking-[-0.065em]"
+          >
+            Systems made to <span className="text-ember">matter.</span>
+          </motion.h1>
+
+          <motion.div
+            initial={shouldAnimate ? { opacity: 0, y: 24 } : false}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.7, delay: 0.16, ease: motionEase }}
+            className="mt-11 ml-auto max-w-[42rem] border-t border-onyx/18 pt-5 sm:mt-14"
+          >
+            <p className="text-pretty text-[clamp(1.05rem,2vw,1.4rem)] font-medium leading-[1.5] text-ink-muted">
+              Websites, internal products, commerce systems, and growth work—built to remove friction and move the business forward.
+            </p>
+            <a
+              href="#work-archive"
+              className="mt-7 inline-flex min-h-11 items-center gap-3 text-[13px] font-black text-onyx focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"
             >
-              <Image
-                src={assetPath(leadMedia.src)}
-                alt={leadMedia.alt}
-                width={leadMedia.width}
-                height={leadMedia.height}
-                priority
-                sizes="(min-width: 1024px) 62vw, calc(100vw - 40px)"
-                className="h-auto w-full"
-              />
-              <div className="flex items-end justify-between gap-5 border-t border-bone/15 bg-slate p-5 sm:p-7">
-                <div>
-                  <p className="text-[clamp(1.55rem,3vw,2.8rem)] font-black tracking-[-0.03em]">
-                    {leadProject.name}
-                  </p>
-                  <p className="mt-1 text-[12px] font-bold text-bone/68">{leadProject.category}</p>
-                </div>
-                <span className="h-2.5 w-2.5 rounded-full bg-ember" />
-              </div>
-            </motion.div>
+              Enter the archive
+              <ArrowDownRight className="h-4 w-4 text-ember" />
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="work-archive" className="scroll-mt-[76px] bg-bone text-onyx">
+        <div className="sticky top-[76px] z-20 border-y border-onyx/15 bg-bone/92 backdrop-blur-xl">
+          <div className="no-scrollbar mx-auto flex max-w-[1440px] gap-2 overflow-x-auto px-5 py-4 sm:px-8 lg:px-12">
+            {FILTERS.map((filter) => {
+              const count =
+                filter === "All work"
+                  ? WORK_PROJECTS.length
+                  : WORK_PROJECTS.filter((project) => project.group === filter).length;
+              const active = filter === activeFilter;
+
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setActiveFilter(filter)}
+                  className={cn(
+                    "min-h-10 shrink-0 rounded-full border px-4 text-[12px] font-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 motion-reduce:transition-none",
+                    active
+                      ? "border-ember bg-ember text-onyx"
+                      : "border-onyx/22 bg-transparent text-onyx hover:border-onyx",
+                  )}
+                >
+                  {filter} <span className={active ? "text-onyx/62" : "text-ink-muted"}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:pb-36 lg:pt-24">
+          <div className="mb-10 flex items-end justify-between gap-6 border-b border-onyx/15 pb-4 sm:mb-14">
+            <p className="text-[11px] font-black uppercase tracking-[0.18em] text-ink-muted">
+              {activeFilter}
+            </p>
+            <p className="text-[12px] font-bold text-ink-muted" aria-live="polite">
+              {visibleProjects.length.toString().padStart(2, "0")} projects
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-x-5 gap-y-20 md:grid-cols-2 lg:gap-x-7 lg:gap-y-32">
+            {visibleProjects.map((project, index) => (
+              <ArchiveProject key={project.slug} project={project} index={index} />
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-bone text-onyx">
-        <div aria-hidden="true" className="absolute bottom-0 left-5 top-0 w-px bg-onyx/12 sm:left-8 lg:left-12" />
-        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          {WORK_PROJECTS.map((project, index) => (
-            <ProjectChapter key={project.slug} project={project} index={index} />
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-ember px-5 py-20 text-onyx sm:px-8 lg:px-12 lg:py-28">
-        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-9 border-y border-onyx/30 py-9 lg:flex-row lg:items-end">
-          <h2 className="max-w-[11ch] text-balance text-[clamp(3rem,6vw,5.6rem)] font-black leading-[0.88] tracking-[-0.04em]">
-            Bring us the messy version.
+      <section className="bg-onyx px-5 py-20 text-bone sm:px-8 lg:px-12 lg:py-28">
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-10 border-y border-bone/18 py-10 lg:flex-row lg:items-end">
+          <h2 className="max-w-[12ch] text-balance text-[clamp(3.2rem,7vw,6.8rem)] font-black leading-[0.86] tracking-[-0.055em]">
+            Have a system worth <span className="text-ember">building?</span>
           </h2>
-          <div className="lg:max-w-[30rem]">
-            <p className="text-pretty text-[16px] font-medium leading-[1.6]">
-              A rough brief, a store that needs ownership, or a workflow waiting to become a product.
+          <div className="lg:max-w-[29rem]">
+            <p className="text-pretty text-[16px] leading-[1.6] text-bone/68">
+              Bring the rough brief, the operational bottleneck, or the product that needs a sharper second version.
             </p>
             <Link
               href="/contact"
-              className="group mt-6 inline-flex min-h-12 items-center gap-3 bg-onyx px-6 text-[14px] font-bold text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-onyx focus-visible:ring-offset-2 focus-visible:ring-offset-ember"
+              className="group mt-7 inline-flex min-h-12 items-center gap-3 bg-ember px-6 text-[14px] font-black text-onyx focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bone"
             >
               Start a project
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
@@ -105,117 +147,60 @@ export function WorkContent() {
   );
 }
 
-function ProjectChapter({ project, index }: { project: WorkProject; index: number }) {
-  const reveal = useScrollReveal({ distance: 34, x: index % 2 === 0 ? -20 : 20, blur: 7 });
+function ArchiveProject({ project, index }: { project: WorkProject; index: number }) {
+  const media = project.media[0];
+  const reveal = useScrollReveal({ distance: 28, blur: 5, delay: Math.min(index % 2, 1) * 0.06 });
 
   return (
     <motion.article
       id={project.slug}
       {...reveal}
-      className="relative scroll-mt-[76px] border-b border-onyx/15 py-20 first:border-t sm:py-24 lg:py-32"
+      className={cn("group min-w-0 scroll-mt-40", index % 2 === 1 && "md:translate-y-14 lg:translate-y-20")}
     >
-      <span
-        aria-hidden="true"
-        className="absolute left-0 top-20 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-ember bg-bone sm:top-24 lg:top-32"
-      />
-
-      <header className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,.42fr)] lg:items-end">
-        <h2 className="max-w-[13ch] text-balance text-[clamp(2.5rem,6.4vw,6rem)] font-black leading-[0.87] tracking-[-0.04em] [overflow-wrap:anywhere]">
-          {project.name}
-        </h2>
-        <div className="lg:pb-2">
-          <p className="flex items-center gap-3 text-[13px] font-bold text-ember">
-            <span className="h-px w-7 bg-ember" aria-hidden="true" />
-            {project.category}
-          </p>
-          <p className="mt-4 max-w-[48ch] text-pretty text-[16px] leading-[1.65] text-ink-muted">
-            {project.summary}
-          </p>
-        </div>
-      </header>
-
-      <ProjectMedia project={project} className="mt-9 sm:mt-12" />
-
-      <div className="mt-8 grid gap-8 border-t border-onyx/15 pt-6 lg:grid-cols-[minmax(0,.72fr)_minmax(22rem,.28fr)] lg:gap-16">
-        <div>
-          <p className="text-[12px] font-bold text-ink-muted">Arup&apos;s role</p>
-          <p className="mt-2 max-w-[58ch] text-[16px] font-bold leading-[1.55] text-onyx">
-            {project.role}
-          </p>
-        </div>
-        <div>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2" aria-label={`${project.name} services`}>
-            {project.services.map((service) => (
-              <li key={service} className="flex items-center gap-2 text-[12px] font-bold text-onyx/68">
-                <span className="h-1.5 w-1.5 bg-ember" />
-                {service}
-              </li>
-            ))}
-          </ul>
-
-          {project.liveHref && (
-            <a
-              href={project.liveHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-6 inline-flex min-h-11 items-center gap-2 text-[13px] font-bold text-onyx underline decoration-ember underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"
-            >
-              Visit live project
-              <ArrowUpRight className="h-4 w-4 text-ember transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
-            </a>
-          )}
-        </div>
-      </div>
-    </motion.article>
-  );
-}
-
-function ProjectMedia({ project, className }: { project: WorkProject; className?: string }) {
-  if (project.media.length === 1) {
-    const media = project.media[0];
-
-    return (
-      <div className={cn("overflow-hidden border border-onyx/12 bg-slate", className)}>
+      <div className="relative aspect-[16/10] overflow-hidden border border-onyx/15 bg-slate">
         <Image
           src={assetPath(media.src)}
           alt={media.alt}
-          width={media.width}
-          height={media.height}
-          sizes="(min-width: 1440px) 1344px, calc(100vw - 40px)"
-          className="h-auto w-full"
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className={cn("grid items-start gap-4 sm:grid-cols-12 sm:gap-5", className)}>
-      {project.media.map((media, mediaIndex) => (
-        <div
-          key={media.src}
+          fill
+          sizes="(min-width: 1440px) 660px, (min-width: 768px) 48vw, calc(100vw - 40px)"
           className={cn(
-            "overflow-hidden border border-onyx/12 bg-slate",
-            mediaIndex === 0
-              ? "sm:col-span-5"
-              : mediaIndex === 1
-                ? "sm:col-span-4 sm:mt-16"
-                : "sm:col-span-3 sm:mt-32",
+            "transition-transform duration-700 ease-out-quart group-hover:scale-[1.025] motion-reduce:transition-none",
+            media.fit === "contain" ? "object-contain p-5 sm:p-8" : "object-cover object-top",
           )}
-        >
-          <Image
-            src={assetPath(media.src)}
-            alt={media.alt}
-            width={media.width}
-            height={media.height}
-            sizes={
-              mediaIndex === 0
-                ? "(min-width: 1024px) 42vw, calc(100vw - 40px)"
-                : "(min-width: 1024px) 30vw, calc(100vw - 40px)"
-            }
-            className="h-auto w-full"
-          />
+        />
+        <span className="absolute left-4 top-4 bg-bone px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-onyx sm:left-5 sm:top-5">
+          {project.group}
+        </span>
+      </div>
+
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-5 border-t border-onyx/18 pt-4">
+        <div>
+          <h2 className="text-balance text-[clamp(1.75rem,3.8vw,3.25rem)] font-black leading-[0.95] tracking-[-0.045em] [overflow-wrap:anywhere]">
+            {project.name}
+          </h2>
+          <p className="mt-2 text-[12px] font-bold text-ink-muted">{project.category}</p>
         </div>
-      ))}
-    </div>
+        <span className="pt-1 text-[11px] font-black tracking-[0.16em] text-ember">
+          {(index + 1).toString().padStart(2, "0")}
+        </span>
+      </div>
+
+      <p className="mt-5 max-w-[52ch] text-pretty text-[15px] leading-[1.6] text-ink-muted">
+        {project.summary}
+      </p>
+      <p className="mt-4 text-[12px] font-black leading-[1.5] text-onyx">{project.role}</p>
+
+      {project.liveHref && (
+        <a
+          href={project.liveHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex min-h-11 items-center gap-2 text-[12px] font-black text-onyx underline decoration-ember underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+        >
+          Visit live project
+          <ArrowUpRight className="h-4 w-4 text-ember transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+        </a>
+      )}
+    </motion.article>
   );
 }

@@ -41,7 +41,7 @@ export function CinematicMedia({
       >
         <source src={src} type="video/mp4" />
       </video>
-      <div className="system-grid absolute inset-0 opacity-35" />
+      <div className="signal-contours-dark absolute inset-0 opacity-55" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,10,0.2),rgba(10,10,10,0.82)_74%)]" />
       <div className="relative z-10 h-full">{children}</div>
     </motion.div>

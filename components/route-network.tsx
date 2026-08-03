@@ -100,7 +100,7 @@ export function RouteNetwork({ className }: { className?: string }) {
         initial={shouldAnimate ? { opacity: 0 } : false}
         animate={shouldAnimate ? { opacity: 1 } : undefined}
         transition={{ duration: 1.4, ease: motionEase, delay: 0.2 }}
-        className="system-grid absolute inset-y-0 right-0 w-[58%] [mask-image:linear-gradient(to_left,rgba(0,0,0,0.85),transparent_78%)]"
+        className="signal-spotlight-dark absolute inset-y-0 right-0 w-[72%] [mask-image:linear-gradient(to_left,rgba(0,0,0,0.92),transparent_88%)]"
       />
 
       <svg

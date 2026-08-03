@@ -5,6 +5,15 @@ The authoritative detailed project memory is maintained at
 copy records the deployment-critical facts so the project remains recoverable
 when cloned elsewhere.
 
+## Pending Home Work redesign specification — 2026-08-01
+
+The workspace-level `specs/work-experience/` directory contains the detailed
+"Project Cinema" experience, implementation, and content specifications. The
+documents propose a six-project Home scroll sequence using GSAP ScrollTrigger
+on eligible desktops and a document-flow fallback elsewhere. They are pending
+owner approval; no frontend implementation, commit, or deployment has been
+performed. The full `/work` archive is explicitly a later phase.
+
 ## Current state
 
 - Four routes: `/`, `/services`, `/about`, and `/contact`.
@@ -131,3 +140,35 @@ The same local update was refined after viewport review: Home now uses an
 expandable desktop project gallery whose active panel reveals the complete
 image, while `/work` renders all website and campaign media from their real
 dimensions instead of shared crop ratios.
+
+## Local work update (2026-08-03)
+
+The `/work` route now uses the user-approved Editorial Archive direction based
+on Aura component #2556. It presents all 13 confirmed project records with
+All, Websites, Software, Marketing, and Commerce operations filters. Every
+project image container is exactly 16:10; desktop cards use a positional offset
+without changing frame dimensions, and mobile returns to a single aligned
+column. Four large PNG website captures now have optimized WebP derivatives.
+Unconfirmed live links and unsupported outcome claims remain unpublished.
+
+The static production build passes. Browser verification confirmed 13 cards,
+one 1.6 media ratio across every card, correct Software filter results, no
+390px horizontal overflow, and zero console errors. The Impeccable source
+detector returned no findings. This work remains local and is not deployed.
+
+## Local surface-system update (2026-08-03)
+
+The repeated two-axis grid backgrounds were removed site-wide. The replacement
+uses two intentionally separate primitives rather than stacking the same effect
+everywhere: large Ember spotlights on hero, archive, capability, and belief
+surfaces; sparse contour geometry on route, process, cinematic, and technical
+surfaces. The Home Services spotlight escapes the 1600px content container and
+uses a full-viewport layer, eliminating the hard vertical cutoff visible in the
+first implementation. Spotlight and contour treatments are never combined in
+that section, preventing the background language from feeling repetitive.
+
+Desktop and 390px browser renders were inspected. The Services spotlight fades
+continuously to both viewport edges, Process contains contours with no spotlight,
+mobile has no horizontal overflow, and browser console errors are zero. Static
+production build, `git diff --check`, and the Impeccable layout detector pass.
+This surface update remains local and is not deployed.

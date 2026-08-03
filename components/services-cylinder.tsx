@@ -271,7 +271,7 @@ export function ServicesCylinder() {
         ))}
 
         <div className="sticky top-0 h-svh overflow-hidden">
-          <div className="absolute inset-0 system-grid opacity-[0.08]" />
+          <div className="signal-contours-dark absolute inset-0 opacity-55" />
           <div className="absolute inset-x-0 top-0 h-px bg-bone/12">
             <motion.div style={{ scaleX: progressScale, transformOrigin: "left" }} className="h-px bg-ember" />
           </div>

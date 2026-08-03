@@ -57,6 +57,9 @@ const RHYTHM = [
   { label: "Decide", body: "Choose, adjust, and move forward." },
 ];
 
+const HOW_WE_WORK_ROUTE_PATH =
+  "M0 43 H260 Q280 43 280 63 V83 Q280 103 300 103 H450 Q470 103 470 83 V63 Q470 43 490 43 H760 Q780 43 780 63 V83 Q780 103 800 103 H1000";
+
 /**
  * Component-library donors:
  * - Aura "Three-Step Sticky 'How It Works' Section with Animations"
@@ -87,7 +90,7 @@ function ProcessHero() {
 
   return (
     <section className="relative overflow-hidden bg-onyx text-bone">
-      <div className="system-grid absolute inset-0 opacity-30" />
+      <div className="signal-spotlight-dark absolute inset-0 opacity-75" />
       <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:px-12 lg:pb-24 lg:pt-24">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <motion.div {...titleReveal}>
@@ -116,39 +119,54 @@ function ProcessHero() {
         </div>
 
         <div className="relative mt-20 border-y border-bone/16 py-10 lg:mt-24 lg:py-14">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1200 180"
-            preserveAspectRatio="none"
-            className="absolute inset-x-0 top-7 hidden h-28 w-full lg:block"
-          >
-            <path
-              d="M30 126 H250 Q275 126 275 101 V79 Q275 54 300 54 H555 Q580 54 580 79 V94 Q580 119 605 119 H850 Q875 119 875 94 V47 Q875 22 900 22 H1170"
-              fill="none"
-              stroke="rgba(245,241,235,.18)"
-              strokeWidth="2"
-              vectorEffect="non-scaling-stroke"
-            />
-            <motion.path
-              d="M30 126 H250 Q275 126 275 101 V79 Q275 54 300 54 H555 Q580 54 580 79 V94 Q580 119 605 119 H850 Q875 119 875 94 V47 Q875 22 900 22 H1170"
-              fill="none"
-              stroke="#ea5b2e"
-              strokeWidth="2.5"
-              vectorEffect="non-scaling-stroke"
-              className="route-glow"
-              initial={shouldAnimate ? { pathLength: 0 } : false}
-              animate={shouldAnimate ? { pathLength: 1 } : undefined}
-              transition={{ duration: 1.35, delay: 0.25, ease: motionEase }}
-            />
-          </svg>
+          <div aria-hidden="true" className="absolute inset-x-0 top-7 hidden h-28 lg:block">
+            <svg
+              viewBox="0 0 1000 130"
+              preserveAspectRatio="none"
+              className="absolute inset-0 h-full w-full"
+            >
+              <path
+                d={HOW_WE_WORK_ROUTE_PATH}
+                fill="none"
+                stroke="rgba(245,241,235,.18)"
+                strokeWidth="2"
+                vectorEffect="non-scaling-stroke"
+              />
+              <motion.path
+                d={HOW_WE_WORK_ROUTE_PATH}
+                fill="none"
+                stroke="#ea5b2e"
+                strokeWidth="2.5"
+                vectorEffect="non-scaling-stroke"
+                className="route-glow"
+                initial={shouldAnimate ? { pathLength: 0 } : false}
+                animate={shouldAnimate ? { pathLength: 1 } : undefined}
+                transition={{ duration: 1.35, delay: 0.25, ease: motionEase }}
+              />
+            </svg>
+
+            <div className="absolute inset-0 grid grid-cols-4">
+              {PROCESS_STEPS.map((step, index) => (
+                <div key={step.label} className="relative">
+                  <span
+                    className="absolute left-0 flex -translate-y-1/2 items-center gap-3 text-[11px] font-bold text-ember"
+                    style={{ top: "33.0769%" }}
+                  >
+                    <span className="route-glow h-3 w-3 shrink-0 -translate-x-1/2 rounded-full border-2 border-ember bg-onyx" />
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
 
           <ol className="grid gap-0 lg:grid-cols-4">
             {PROCESS_STEPS.map((step, index) => (
               <li
                 key={step.label}
-                className="relative min-h-36 border-t border-bone/16 py-6 first:border-t-0 lg:min-h-44 lg:border-l lg:border-t-0 lg:px-7 lg:first:border-l-0 lg:first:pl-0"
+                className="relative min-h-36 border-t border-bone/16 py-6 first:border-t-0 lg:min-h-44 lg:border-l lg:border-t-0 lg:px-7 lg:pb-6 lg:pt-[5.25rem] lg:first:border-l-0 lg:first:pl-0"
               >
-                <span className="mb-5 flex items-center gap-3 text-[11px] font-bold text-ember lg:mb-12">
+                <span className="mb-5 flex items-center gap-3 text-[11px] font-bold text-ember lg:hidden">
                   <span className="route-glow h-3 w-3 rounded-full border-2 border-ember bg-onyx" />
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -376,7 +394,7 @@ function OperatingRhythm() {
 
   return (
     <section className="relative overflow-hidden bg-onyx py-24 text-bone lg:py-32">
-      <div className="system-grid absolute inset-0 opacity-20" />
+      <div className="signal-contours-dark absolute inset-0 opacity-60" />
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <motion.div {...headingReveal} className="grid gap-7 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
@@ -411,7 +429,7 @@ function OperatingRhythm() {
               <div className="grid gap-9 pl-9 md:grid-cols-4 md:gap-5 md:pl-0">
                 {RHYTHM.map((item, index) => (
                   <div key={item.label} className="relative md:pt-9">
-                    <span className="route-glow absolute -left-[37px] top-0 h-4 w-4 rounded-full border-2 border-ember bg-onyx md:left-0" />
+                    <span className="route-glow absolute -left-[37px] top-0 h-4 w-4 rounded-full border-2 border-ember bg-onyx md:left-0 md:-translate-x-1/2 md:-translate-y-[0.5px]" />
                     <span className="text-[10px] font-bold text-ember">{String(index + 1).padStart(2, "0")}</span>
                     <h3 className="mt-3 text-[20px] font-black tracking-[-0.025em]">{item.label}</h3>
                     <p className="mt-3 max-w-[20ch] text-[12px] font-medium leading-[1.55] text-bone/60">{item.body}</p>

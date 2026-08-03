@@ -4,11 +4,11 @@ import { assetPath } from "@/lib/utils";
 import "./globals.css";
 
 const directionContract = `<!--
-THESIS: Selected proof should feel like one continuous route through distinct real outcomes, not a portfolio grid.
-OWN-WORLD: Onyx, Bone, Ember, sharp geometry, real project imagery, and the existing route signal form one authored world.
-STORY: Move from public websites to commerce stewardship, product systems, and grouped campaign production.
-FIRST VIEWPORT: State the proof, show the strongest live website, and invite entry into the route.
-FORM: Project Relay; ordered-list position 5; real seed key e8e54f33.
+THESIS: Six real outcomes share one cinematic focus stage, refusing the unequal accordion and the portfolio grid.
+OWN-WORLD: Onyx, Bone, Ember, sharp equal-ratio media frames, authentic project imagery, and restrained route-line geometry.
+STORY: Move from owned software to designed websites and AI workflow systems, then continue into the full Work archive.
+FIRST VIEWPORT: A compact proof statement opens into a centered crown of identical 16:10 frames with one active project in front.
+FORM: Crown Focus; approved composition A; seed key work-staggered-a-crown.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 -->`;
 

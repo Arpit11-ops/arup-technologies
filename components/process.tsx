@@ -15,7 +15,7 @@ import { PROCESS_STEPS } from "@/lib/content";
 import { useMotionReady, useScrollReveal } from "./motion-primitives";
 
 const ROUTE_PATH =
-  "M0 22 H210 Q230 22 230 42 V82 Q230 102 250 102 H490 Q510 102 510 82 V52 Q510 32 530 32 H740 Q760 32 760 52 V88 Q760 108 780 108 H1000";
+  "M0 43 H260 Q280 43 280 63 V83 Q280 103 300 103 H450 Q470 103 470 83 V63 Q470 43 490 43 H760 Q780 43 780 63 V83 Q780 103 800 103 H1000";
 
 /** Scroll-progress point at which the route line reaches each step marker. */
 const STEP_THRESHOLDS = [0.1, 0.3, 0.5, 0.7];
@@ -54,7 +54,7 @@ export function Process() {
     <section id="process" className="relative bg-onyx text-bone">
       <div ref={trackRef} className="motion-safe:lg:h-[260vh]">
         <div className="relative overflow-hidden py-24 motion-safe:lg:sticky motion-safe:lg:top-[72px] motion-safe:lg:flex motion-safe:lg:h-[calc(100svh-72px)] motion-safe:lg:flex-col motion-safe:lg:justify-center motion-safe:lg:py-0">
-          <div className="system-grid absolute inset-0 opacity-20" />
+          <div className="signal-contours-dark absolute inset-0 opacity-65" />
           <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
             <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
               <motion.h2 {...titleReveal} className="max-w-[11ch] text-balance text-[clamp(2.8rem,5.8vw,5.4rem)] font-black leading-[0.91] tracking-[-0.04em] motion-safe:lg:text-[min(clamp(2.8rem,5.8vw,5.4rem),10svh)]">
@@ -75,24 +75,37 @@ export function Process() {
             </div>
 
             <div className="relative mt-20 motion-safe:lg:mt-[clamp(2rem,8svh,5rem)]">
-              <svg aria-hidden="true" viewBox="0 0 1000 130" preserveAspectRatio="none" className="absolute left-[5%] top-2 hidden h-28 w-[90%] lg:block">
-                <path
-                  d={ROUTE_PATH}
-                  fill="none"
-                  stroke="rgba(245,241,235,.16)"
-                  strokeWidth="2"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <motion.path
-                  d={ROUTE_PATH}
-                  fill="none"
-                  stroke="#ea5b2e"
-                  strokeWidth="2"
-                  vectorEffect="non-scaling-stroke"
-                  className="route-glow"
-                  style={scrub ? { pathLength: routeProgress } : undefined}
-                />
-              </svg>
+              <div aria-hidden="true" className="absolute inset-x-0 top-2 hidden h-28 lg:block">
+                <svg viewBox="0 0 1000 130" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+                  <path
+                    d={ROUTE_PATH}
+                    fill="none"
+                    stroke="rgba(245,241,235,.16)"
+                    strokeWidth="2"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  <motion.path
+                    d={ROUTE_PATH}
+                    fill="none"
+                    stroke="#ea5b2e"
+                    strokeWidth="2"
+                    vectorEffect="non-scaling-stroke"
+                    className="route-glow"
+                    style={scrub ? { pathLength: routeProgress } : undefined}
+                  />
+                </svg>
+
+                <div className="absolute inset-0 grid grid-cols-4">
+                  {PROCESS_STEPS.map((step, index) => (
+                    <DesktopProcessMarker
+                      key={step.label}
+                      index={index}
+                      scrub={scrub}
+                      progress={scrollYProgress}
+                    />
+                  ))}
+                </div>
+              </div>
 
               <ol className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:pt-24 motion-safe:lg:pt-[clamp(4.5rem,12svh,6rem)]">
                 {PROCESS_STEPS.map((step, index) => (
@@ -196,7 +209,7 @@ function ProcessStepContent({
 }) {
   return (
     <>
-      <div className="mb-9 flex items-center gap-3 lg:absolute lg:-top-[3.55rem] lg:left-7 lg:mb-0 lg:first:left-0">
+      <div className="mb-9 flex items-center gap-3 lg:hidden">
         <motion.span
           style={markerColor ? { borderColor: markerColor } : undefined}
           className="route-glow h-3 w-3 rounded-full border-2 border-ember bg-onyx"
@@ -211,5 +224,37 @@ function ProcessStepContent({
       <h3 className="text-[1.55rem] font-black tracking-[-0.03em]">{label}</h3>
       <p className="mt-4 max-w-[31ch] text-[14px] leading-[1.6] text-bone/62">{body}</p>
     </>
+  );
+}
+
+function DesktopProcessMarker({
+  index,
+  scrub,
+  progress,
+}: {
+  index: number;
+  scrub: boolean;
+  progress: MotionValue<number>;
+}) {
+  const start = STEP_THRESHOLDS[index];
+  const end = start + 0.08;
+  const markerColor = useTransform(progress, [start, end], ["rgba(245,241,235,0.3)", "#ea5b2e"]);
+  const numberColor = useTransform(progress, [start, end], ["rgba(245,241,235,0.45)", "#ea5b2e"]);
+
+  return (
+    <div className="relative">
+      <div className="absolute left-0 top-[1.8rem] flex items-center gap-3">
+        <motion.span
+          style={scrub ? { borderColor: markerColor } : undefined}
+          className="route-glow h-3 w-3 shrink-0 -translate-x-1/2 rounded-full border-2 border-ember bg-onyx"
+        />
+        <motion.span
+          style={scrub ? { color: numberColor } : undefined}
+          className="text-[11px] font-bold uppercase tracking-[0.14em] text-ember"
+        >
+          {String(index + 1).padStart(2, "0")}
+        </motion.span>
+      </div>
+    </div>
   );
 }

@@ -110,7 +110,7 @@ export function AboutContent() {
         aria-labelledby="beliefs-heading"
         className="relative overflow-hidden bg-onyx py-24 text-bone lg:py-36"
       >
-        <div className="system-grid absolute inset-0 opacity-[0.07]" />
+        <div className="signal-spotlight-dark absolute inset-0 opacity-65" />
         <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <motion.div
             {...beliefsIntro}

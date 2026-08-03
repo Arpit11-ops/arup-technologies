@@ -89,9 +89,8 @@ export function Services() {
       ref={trackRef}
       className="relative bg-bone text-onyx motion-safe:lg:h-[560vh]"
     >
-      <div className="system-grid-onyx pointer-events-none absolute inset-0" />
-
-      <div className="relative mx-auto max-w-[1600px] px-5 py-24 sm:px-8 lg:sticky lg:top-[72px] lg:flex lg:h-[calc(100svh-72px)] lg:min-h-[600px] lg:flex-col lg:overflow-hidden lg:px-12 lg:py-[clamp(1.5rem,4svh,3.5rem)]">
+      <div className="relative mx-auto max-w-[1600px] overflow-hidden px-5 py-24 sm:px-8 lg:sticky lg:top-[72px] lg:flex lg:h-[calc(100svh-72px)] lg:min-h-[600px] lg:flex-col lg:px-12 lg:py-[clamp(1.5rem,4svh,3.5rem)]">
+        <div className="signal-spotlight-light pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2" />
         <header className="grid shrink-0 gap-5 border-b border-onyx/15 pb-6 lg:grid-cols-[1fr_auto] lg:items-end lg:pb-[clamp(1rem,2.6svh,2rem)]">
           <div>
             <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted">

@@ -38,18 +38,53 @@ textarea {
   -webkit-tap-highlight-color: transparent;
 }
 
-.system-grid {
-  background-image:
-    linear-gradient(rgba(245, 241, 235, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 241, 235, 0.08) 1px, transparent 1px);
-  background-size: 72px 72px;
+.signal-spotlight-dark,
+.signal-spotlight-light,
+.signal-contours-dark,
+.signal-contours-light {
+  background-repeat: no-repeat;
 }
 
-.system-grid-onyx {
-  background-image:
-    linear-gradient(rgba(10, 10, 10, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(10, 10, 10, 0.055) 1px, transparent 1px);
-  background-size: 72px 72px;
+.signal-spotlight-dark,
+.signal-spotlight-light {
+  background-position: 62% 38%;
+  background-size: 138% 138%;
+}
+
+.signal-spotlight-dark {
+  background-image: radial-gradient(circle at 78% 34%, rgba(234, 91, 46, 0.4) 0%, rgba(234, 91, 46, 0.2) 27%, rgba(234, 91, 46, 0.06) 49%, transparent 70%);
+}
+
+.signal-spotlight-light {
+  background-image: radial-gradient(circle at 78% 34%, rgba(234, 91, 46, 0.44) 0%, rgba(234, 91, 46, 0.24) 26%, rgba(234, 91, 46, 0.08) 49%, transparent 70%);
+}
+
+.signal-contours-dark,
+.signal-contours-light {
+  background-position: 78% 52%;
+  background-size: max(980px, 82vw) auto;
+}
+
+.signal-contours-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='1100' height='720' viewBox='0 0 1100 720' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f5f1eb' stroke-opacity='.16' stroke-width='1.3'%3E%3Cpath d='M-90 620 C100 430 180 700 400 480 S760 280 1190 520'/%3E%3Cpath d='M-100 570 C90 390 210 650 430 445 S790 245 1200 470'/%3E%3Cpath d='M-110 520 C80 350 240 600 460 410 S820 210 1210 420'/%3E%3Cpath d='M-120 470 C70 315 270 550 490 375 S850 180 1220 370'/%3E%3Cpath d='M-130 420 C60 280 300 500 520 340 S880 150 1230 320'/%3E%3Cpath d='M-140 370 C50 245 330 450 550 305 S910 120 1240 270'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.signal-contours-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='1100' height='720' viewBox='0 0 1100 720' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230a0a0a' stroke-opacity='.13' stroke-width='1.3'%3E%3Cpath d='M-90 620 C100 430 180 700 400 480 S760 280 1190 520'/%3E%3Cpath d='M-100 570 C90 390 210 650 430 445 S790 245 1200 470'/%3E%3Cpath d='M-110 520 C80 350 240 600 460 410 S820 210 1210 420'/%3E%3Cpath d='M-120 470 C70 315 270 550 490 375 S850 180 1220 370'/%3E%3Cpath d='M-130 420 C60 280 300 500 520 340 S880 150 1230 320'/%3E%3Cpath d='M-140 370 C50 245 330 450 550 305 S910 120 1240 270'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (max-width: 767px) {
+  .signal-spotlight-dark,
+  .signal-spotlight-light {
+    background-position: 52% 42%;
+    background-size: 185% 140%;
+  }
+
+  .signal-contours-dark,
+  .signal-contours-light {
+    background-position: 62% 70%;
+    background-size: 900px auto;
+  }
 }
 
 .signal-grain::after {
