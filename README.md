@@ -4,9 +4,8 @@ Premium four-page marketing website for Arup Technologies, an AI-powered
 digital agency covering websites, marketing, SEO, software, apps, and workflow
 automation.
 
-## Links
+## Project links
 
-- Live: https://arpit11-ops.github.io/arup-technologies/
 - Repository: https://github.com/Arpit11-ops/arup-technologies
 - Persistent handoff: [PROJECT_MEMORY.md](PROJECT_MEMORY.md)
 
@@ -17,7 +16,7 @@ automation.
 - Tailwind CSS v4
 - Motion and Lenis
 - pnpm
-- GitHub Pages static export
+- Root-hosted Next.js static export
 
 ## Local development
 
@@ -28,28 +27,25 @@ pnpm dev
 
 Open `http://localhost:3000`.
 
-## Production builds
-
-Standard local export:
+## Production static output
 
 ```powershell
 pnpm build
 ```
 
-GitHub Pages-compatible export:
+The deployable website is generated in `out/`. Upload the contents of that
+directory to the hosting account's document root, such as `public_html/` or
+`www/`. The host must serve directory indexes so `/services/` resolves to
+`/services/index.html`.
 
-```powershell
-$env:NEXT_PUBLIC_BASE_PATH='/arup-technologies'
-pnpm build
-```
-
-Pushing to `main` triggers `.github/workflows/deploy-pages.yml` and deploys the
-static `out/` directory automatically.
+This export is rooted at `/`. It has no GitHub Pages base path and no GitHub
+Pages deployment workflow.
 
 ## Important
 
 - The WhatsApp CTA is configured in `lib/utils.ts`.
-- Confirm that `hello@aruptechnologies.com` is active.
-- GitHub Pages has no server runtime. The contact form opens a prefilled email
-  draft; server actions and API routes are not supported by this deployment.
+- The public contact address is `contact@aruptechnologies.com`.
+- The contact form posts to `public/api/contact.php`, which uses authenticated
+  Zoho SMTP. Configure the hosting-only `ARUP_ZOHO_SMTP_PASSWORD` environment
+  variable with a Zoho app password; never commit the credential.
 - Read [PROJECT_MEMORY.md](PROJECT_MEMORY.md) before substantial changes.

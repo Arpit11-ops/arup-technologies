@@ -2,6 +2,14 @@
 
 import { useEffect } from "react";
 
+type ScrollTarget = number | HTMLElement;
+
+declare global {
+  interface Window {
+    arupScrollTo?: (target: ScrollTarget) => void;
+  }
+}
+
 /**
  * Smooth scrolling is a progressive desktop enhancement. Loading Lenis after
  * the browser is idle keeps it out of the critical mobile path and avoids a
@@ -38,7 +46,18 @@ export function SmoothScroll() {
         autoRaf: true,
       });
 
-      cleanup = () => lenis.destroy();
+      const scrollTo = (target: ScrollTarget) => {
+        lenis.scrollTo(target, {
+          offset: typeof target === "number" ? 0 : -76,
+        });
+      };
+
+      window.arupScrollTo = scrollTo;
+
+      cleanup = () => {
+        if (window.arupScrollTo === scrollTo) delete window.arupScrollTo;
+        lenis.destroy();
+      };
     };
 
     const idleWindow = window as Window & {

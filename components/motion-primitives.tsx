@@ -101,7 +101,14 @@ export function useScrollReveal({
   return {
     ref,
     animate: shouldAnimate ? controls : undefined,
-    initial: false as const,
+    initial: shouldAnimate
+      ? {
+          opacity: 0,
+          x,
+          y: distance,
+          filter: `blur(${blur}px)`,
+        }
+      : (false as const),
   };
 }
 

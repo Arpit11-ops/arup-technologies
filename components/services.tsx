@@ -87,23 +87,19 @@ export function Services() {
     <section
       id="services"
       ref={trackRef}
-      className="relative bg-bone text-onyx motion-safe:lg:h-[560vh]"
+      className="relative bg-bone text-onyx motion-safe:lg:h-[220vh]"
     >
       <div className="relative mx-auto max-w-[1600px] overflow-hidden px-5 py-24 sm:px-8 lg:sticky lg:top-[72px] lg:flex lg:h-[calc(100svh-72px)] lg:min-h-[600px] lg:flex-col lg:px-12 lg:py-[clamp(1.5rem,4svh,3.5rem)]">
         <div className="signal-spotlight-light pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2" />
         <header className="grid shrink-0 gap-5 border-b border-onyx/15 pb-6 lg:grid-cols-[1fr_auto] lg:items-end lg:pb-[clamp(1rem,2.6svh,2rem)]">
           <div>
-            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted">
-              <span className="h-1.5 w-1.5 bg-ember" />
-              Capabilities / 01—06
-            </p>
-            <h2 className="mt-4 max-w-[12ch] text-balance text-[clamp(2.8rem,5.7vw,5.8rem)] font-black leading-[0.84] tracking-[-0.055em] lg:mt-[clamp(.5rem,1.5svh,1.25rem)]">
-              The full stack, in motion.
+            <h2 className="max-w-[12ch] text-balance text-[clamp(2.8rem,5.7vw,5.4rem)] font-black leading-[0.86] tracking-[-0.04em] lg:mt-[clamp(.5rem,1.5svh,1.25rem)]">
+              Six services. One accountable stack.
             </h2>
           </div>
           <div className="lg:max-w-[29rem] lg:pb-1">
             <p className="text-[15px] leading-[1.55] text-ink-muted">
-              Six disciplines working as one system—from first impression to the infrastructure underneath it.
+              Strategy, websites, search, campaigns, products, apps, and automation stay connected so the work does not fracture between vendors.
             </p>
             <Link
               href="/services"

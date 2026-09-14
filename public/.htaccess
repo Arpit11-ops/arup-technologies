@@ -1,0 +1,14 @@
+# Arup Technologies canonical origin
+RewriteEngine On
+
+# Keep one public URL for indexing and consolidate all authority signals.
+RewriteCond %{HTTP_HOST} !^www\.aruptechnologies\.com$ [NC,OR]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://www.aruptechnologies.com%{REQUEST_URI} [R=301,L,NE]
+
+# Safe baseline response headers for the static site.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

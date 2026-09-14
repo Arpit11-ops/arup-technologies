@@ -1,12 +1,10 @@
 import type { NextConfig } from "next";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 const nextConfig: NextConfig = {
+  // Export a root-hosted static site. No GitHub Pages repository base path is
+  // used; upload the generated `out` directory to the hosting document root.
   output: "export",
   trailingSlash: true,
-  basePath,
-  assetPrefix: basePath || undefined,
   images: {
     unoptimized: true,
   },

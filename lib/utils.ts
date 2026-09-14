@@ -18,10 +18,11 @@ export function whatsappHrefFor(message: string) {
   return encodeWhatsAppUrl(message);
 }
 
-export const CONTACT_EMAIL = "hello@aruptechnologies.com";
+export const CONTACT_EMAIL = "contact@aruptechnologies.com";
 
-export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export const SITE_URL = "https://www.aruptechnologies.com";
+export const SITE_NAME = "Arup Technologies";
 
 export function assetPath(path: string) {
-  return `${BASE_PATH}${path}`;
+  return path;
 }

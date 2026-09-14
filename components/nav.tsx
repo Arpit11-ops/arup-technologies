@@ -18,6 +18,41 @@ export function Nav() {
   const reduced = useReducedMotion();
   const shouldAnimate = useMotionReady() && !reduced;
 
+  const closeMenus = () => {
+    setOpen(false);
+    setServicesOpen(false);
+  };
+
+  const handleInternalNavigation = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    closeMenus();
+
+    const destination = new URL(href, window.location.href);
+    if (destination.pathname !== window.location.pathname) return;
+
+    event.preventDefault();
+
+    if (destination.hash) {
+      const targetId = decodeURIComponent(destination.hash.slice(1));
+      const mobileTarget = window.matchMedia("(max-width: 1023px)").matches
+        ? document.getElementById(`${targetId}-mobile`)
+        : null;
+      const target = mobileTarget ?? document.getElementById(targetId);
+      if (!target) return;
+
+      window.history.pushState(null, "", destination.hash);
+      if (!reduced && window.arupScrollTo) window.arupScrollTo(target);
+      else target.scrollIntoView({ behavior: "auto", block: "start" });
+      return;
+    }
+
+    window.history.pushState(null, "", destination.pathname);
+    if (!reduced && window.arupScrollTo) window.arupScrollTo(0);
+    else window.scrollTo({ top: 0, behavior: "auto" });
+  };
+
   useEffect(() => {
     setOpen(false);
     setServicesOpen(false);
@@ -36,6 +71,7 @@ export function Nav() {
       >
         <Link
           href="/"
+          onClick={(event) => handleInternalNavigation(event, "/")}
           aria-label="Arup Technologies home"
           className="flex h-12 w-[148px] items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-4 focus-visible:ring-offset-bone sm:w-[166px]"
         >
@@ -53,6 +89,7 @@ export function Nav() {
           <div className="group relative">
             <Link
               href="/services"
+              onClick={(event) => handleInternalNavigation(event, "/services")}
               aria-current={servicesActive ? "page" : undefined}
               className={cn(
                 "flex h-11 items-center gap-1.5 text-[13px] font-bold text-onyx/62 transition-colors hover:text-onyx focus-visible:outline-none focus-visible:text-onyx",
@@ -81,6 +118,7 @@ export function Nav() {
                   <Link
                     key={service.slug}
                     href={`/services#${service.slug}`}
+                    onClick={(event) => handleInternalNavigation(event, `/services#${service.slug}`)}
                     className="group/item flex items-start justify-between gap-4 px-3 py-2.5 text-onyx transition-colors hover:bg-onyx hover:text-bone focus-visible:bg-onyx focus-visible:text-bone focus-visible:outline-none"
                   >
                     <span>
@@ -102,6 +140,7 @@ export function Nav() {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={(event) => handleInternalNavigation(event, link.href)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group relative flex h-11 items-center text-[13px] font-bold text-onyx/60 transition-colors hover:text-onyx focus-visible:outline-none focus-visible:text-onyx",
@@ -186,6 +225,7 @@ export function Nav() {
                       <div className="py-3">
                         <Link
                           href="/services"
+                          onClick={(event) => handleInternalNavigation(event, "/services")}
                           className="flex min-h-11 items-center justify-between text-[14px] font-bold text-bone"
                         >
                           View all services
@@ -195,6 +235,7 @@ export function Nav() {
                           <Link
                             key={service.slug}
                             href={`/services#${service.slug}`}
+                            onClick={(event) => handleInternalNavigation(event, `/services#${service.slug}`)}
                             className="flex min-h-11 items-center justify-between gap-4 py-1.5 text-[13px] font-bold text-bone/72"
                           >
                             {service.name}
@@ -216,6 +257,7 @@ export function Nav() {
                 >
                   <Link
                     href={link.href}
+                    onClick={(event) => handleInternalNavigation(event, link.href)}
                     className="flex min-h-14 items-center justify-between border-b border-bone/15 text-[clamp(1.55rem,7vw,2.25rem)] font-black tracking-[-0.03em]"
                   >
                     {link.label}

@@ -27,14 +27,16 @@ const PROJECT_GOALS = [
 
 type ContactState = { ok: boolean; message: string } | null;
 
-function useContactForm() {
+function useContactForm(onSuccess?: () => void) {
   const [state, setState] = useState<ContactState>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const reduced = useReducedMotion();
   const shouldAnimate = useMotionReady() && !reduced;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
     const company = String(formData.get("company") ?? "").trim();
@@ -61,30 +63,57 @@ function useContactForm() {
       return;
     }
 
-    const subject = encodeURIComponent(`Project brief from ${name}`);
-    const details = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      company ? `Company: ${company}` : "",
-      `Service: ${service || "Not sure yet"}`,
-      goals ? `Goals: ${goals}` : "",
-      timeline ? `Timeline: ${timeline}` : "",
-      "",
-      message,
-    ]
-      .filter((line, index) => line || index === 6)
-      .join("\n");
-    const body = encodeURIComponent(details);
+    setIsSubmitting(true);
+    setState(null);
 
-    setState({
-      ok: true,
-      message:
-        "Your draft is ready. Send it from your email app to reach us.",
-    });
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch("/api/contact.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          company,
+          service,
+          goals,
+          timeline,
+          message,
+          website: String(formData.get("website") ?? ""),
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as {
+        message?: string;
+      } | null;
+
+      if (!response.ok) {
+        throw new Error(
+          result?.message ??
+            "We could not send your inquiry. Please try again or use WhatsApp.",
+        );
+      }
+
+      form.reset();
+      onSuccess?.();
+      setState({
+        ok: true,
+        message:
+          result?.message ??
+          "Your inquiry has been sent. We will reply within one business day.",
+      });
+    } catch (error) {
+      setState({
+        ok: false,
+        message:
+          error instanceof Error
+            ? error.message
+            : "We could not send your inquiry. Please try again or use WhatsApp.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
-  return { handleSubmit, shouldAnimate, state };
+  return { handleSubmit, isSubmitting, shouldAnimate, state };
 }
 
 /**
@@ -102,7 +131,12 @@ function useContactForm() {
 export function StandaloneContact() {
   const [selectedService, setSelectedService] = useState("");
   const [selectedGoals, setSelectedGoals] = useState<string[]>([]);
-  const { handleSubmit, shouldAnimate, state } = useContactForm();
+  const { handleSubmit, isSubmitting, shouldAnimate, state } = useContactForm(
+    () => {
+      setSelectedService("");
+      setSelectedGoals([]);
+    },
+  );
   const heroReveal = useScrollReveal({ distance: 30, blur: 7 });
   const channelsReveal = useScrollReveal({ delay: 0.08, distance: 24 });
   const formReveal = useScrollReveal({ distance: 34, blur: 7 });
@@ -212,6 +246,7 @@ export function StandaloneContact() {
               noValidate
               className="grid gap-12 border-t border-onyx/18 pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
+              <SpamTrap />
               <fieldset>
                 <legend className="text-[13px] font-bold text-onyx">
                   What needs attention?
@@ -346,6 +381,7 @@ export function StandaloneContact() {
                 <textarea
                   name="message"
                   required
+                  maxLength={5000}
                   rows={6}
                   placeholder="What is happening now, and what would a useful result look like?"
                   className="min-h-44 resize-y rounded-none border border-onyx/22 bg-transparent px-4 py-4 text-[16px] font-medium leading-[1.6] text-onyx outline-none transition-colors placeholder:text-onyx/50 focus:border-ember focus:ring-0"
@@ -359,9 +395,10 @@ export function StandaloneContact() {
                 </p>
                 <button
                   type="submit"
-                  className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-[4px] bg-onyx px-7 text-[14px] font-bold text-bone transition-colors hover:bg-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-bone"
+                  disabled={isSubmitting}
+                  className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-[4px] bg-onyx px-7 text-[14px] font-bold text-bone transition-colors hover:bg-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-bone disabled:cursor-wait disabled:bg-onyx/60"
                 >
-                  Open project email
+                  {isSubmitting ? "Sending inquiry…" : "Send project inquiry"}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
               </div>
@@ -429,7 +466,7 @@ export function StandaloneContact() {
 }
 
 export function EmbeddedContact() {
-  const { handleSubmit, shouldAnimate, state } = useContactForm();
+  const { handleSubmit, isSubmitting, shouldAnimate, state } = useContactForm();
   const titleReveal = useScrollReveal({ distance: 32, blur: 8 });
   const detailsReveal = useScrollReveal({ delay: 0.08, distance: 26 });
   const formReveal = useScrollReveal({
@@ -507,6 +544,7 @@ export function EmbeddedContact() {
             noValidate
             className="grid gap-x-7 gap-y-8 border-l-0 border-onyx/15 lg:border-l lg:pl-12"
           >
+            <SpamTrap />
             <div className="grid gap-8 sm:grid-cols-2">
               <Field
                 label="Your name"
@@ -551,6 +589,7 @@ export function EmbeddedContact() {
               <textarea
                 name="message"
                 required
+                maxLength={5000}
                 rows={5}
                 placeholder="A few honest lines are enough."
                 className="resize-y rounded-none border-0 border-b border-onyx/25 bg-transparent px-0 py-3 text-[16px] font-medium leading-[1.55] text-onyx outline-none transition-colors placeholder:text-onyx/45 focus:border-ember focus:ring-0"
@@ -560,9 +599,10 @@ export function EmbeddedContact() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="submit"
-                className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-[4px] bg-onyx px-7 text-[14px] font-bold text-bone transition-colors hover:bg-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-bone"
+                disabled={isSubmitting}
+                className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-[4px] bg-onyx px-7 text-[14px] font-bold text-bone transition-colors hover:bg-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-bone disabled:cursor-wait disabled:bg-onyx/60"
               >
-                Open email draft
+                {isSubmitting ? "Sending inquiry…" : "Send inquiry"}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
               <span className="text-[12px] text-onyx/50">
@@ -616,8 +656,25 @@ function Field({
         type={type}
         required={required}
         autoComplete={autoComplete}
+        maxLength={type === "email" ? 254 : 120}
         className="h-13 rounded-none border-0 border-b border-onyx/25 bg-transparent px-0 text-[16px] font-bold text-onyx outline-none transition-colors focus:border-ember focus:ring-0"
       />
     </label>
+  );
+}
+
+function SpamTrap() {
+  return (
+    <div className="absolute -left-[9999px]" aria-hidden="true">
+      <label>
+        Leave this field empty
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </label>
+    </div>
   );
 }

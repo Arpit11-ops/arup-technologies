@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 293" role="img" aria-label="Arup Technologies">
+  <title>Arup Technologies</title>
+  <g fill="#0A0A0A">
+    <!-- ARUP wordmark, cap height ~200, baseline y=220 -->
+
+    <!-- A with flat top and inner peak mark -->
+    <path fill-rule="evenodd" d="
+      M 148 220 L 208 20 L 268 20 L 328 220 L 286 220 L 262 155 L 214 155 L 190 220 Z
+      M 214 128 L 226 40 L 250 40 L 262 128 Z
+      M 228 118 L 248 118 L 238 72 Z
+    "/>
+
+    <!-- R: stem + D bowl + diagonal leg -->
+    <path fill-rule="evenodd" d="
+      M 353 20 L 460 20 Q 512 20 512 78 Q 512 136 460 136 L 424 136 L 512 220 L 452 220 L 395 155 L 395 220 L 353 220 Z
+      M 395 62 L 458 62 Q 470 62 470 78 Q 470 94 458 94 L 395 94 Z
+    "/>
+
+    <!-- U: two vertical stems joined by a half-round bottom -->
+    <path d="
+      M 537 20 L 579 20 L 579 160 Q 579 178 594 178 L 638 178 Q 653 178 653 160 L 653 20 L 695 20 L 695 165 Q 695 220 634 220 L 598 220 Q 537 220 537 165 Z
+    "/>
+
+    <!-- P: stem + upper D bowl -->
+    <path fill-rule="evenodd" d="
+      M 720 20 L 823 20 Q 875 20 875 78 Q 875 136 823 136 L 762 136 L 762 220 L 720 220 Z
+      M 762 62 L 821 62 Q 833 62 833 78 Q 833 94 821 94 L 762 94 Z
+    "/>
+
+    <!-- TECHNOLOGIES — wide-tracked supporting mark -->
+    <text
+      x="480" y="278"
+      text-anchor="middle"
+      font-family="Satoshi, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      font-size="34" font-weight="500" letter-spacing="16">TECHNOLOGIES</text>
+  </g>
+</svg>

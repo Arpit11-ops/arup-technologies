@@ -1,81 +1,86 @@
-import Image from "next/image";
+import { CheckCircle2, RefreshCw, Sparkles, UsersRound } from "lucide-react";
 import { BELIEFS } from "@/lib/content";
-import { MOTION_MEDIA } from "@/lib/media";
-import { assetPath } from "@/lib/utils";
-import { DeferredVideo } from "./deferred-video";
 
-const cardClass =
-  "relative h-[380px] overflow-hidden rounded-2xl border border-bone/12 bg-slate/55 sm:h-[460px]";
+const operatingSystem = [
+  {
+    title: "One roster",
+    body: BELIEFS[0].body,
+    icon: UsersRound,
+  },
+  {
+    title: "AI-assisted production",
+    body: "We move faster with AI for exploration, production, and review support where it helps.",
+    icon: Sparkles,
+  },
+  {
+    title: "Human review",
+    body: BELIEFS[1].body,
+    icon: CheckCircle2,
+  },
+  {
+    title: "Outcome iteration",
+    body: "We measure what shipped, learn from the response, and keep improving the system.",
+    icon: RefreshCw,
+  },
+];
 
 export function Why() {
   return (
-    <section id="why" className="relative w-full scroll-mt-[72px] bg-onyx py-12 text-bone sm:py-20">
-      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-10">
-        <h2
-          className="mb-12 text-center text-3xl font-normal text-bone sm:mb-24 sm:text-4xl md:text-5xl"
-          style={{ letterSpacing: "-0.04em" }}
-        >
-          Why Arup
-        </h2>
+    <section id="why" className="relative scroll-mt-[72px] overflow-hidden bg-bone py-24 text-onyx sm:py-28 lg:py-32">
+      <div className="signal-contours-light pointer-events-none absolute inset-0 opacity-70" />
+      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-8 lg:grid-cols-[0.4fr_0.6fr] lg:items-end">
+          <h2 className="max-w-[12ch] text-balance text-[clamp(2.6rem,5vw,5rem)] font-black leading-[0.9] tracking-[-0.04em]">
+            An operating system designed for outcomes.
+          </h2>
+          <p className="max-w-[52ch] text-[15px] leading-[1.65] text-ink-muted lg:justify-self-end">
+            Arup works best when the messy middle is visible: strategy, production, review, and improvement stay connected instead of becoming four separate vendor conversations.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
-          <article className={`${cardClass} p-6 sm:p-8`}>
-            <div
-              aria-hidden="true"
-              className="absolute top-1/2 -left-[420px] h-[460px] w-[460px] -translate-y-1/2 rounded-full bg-ember opacity-25 blur-3xl"
+        <div className="relative mt-16">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1000 120"
+            preserveAspectRatio="none"
+            className="absolute left-0 right-0 top-9 hidden h-24 text-ember lg:block"
+          >
+            <path
+              d="M48 52 C178 14 260 100 378 52 S596 14 720 52 862 96 970 44"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
             />
-            <div className="relative z-10 flex h-full flex-col">
-              <h3 className="text-xl font-normal leading-tight text-bone sm:text-2xl">
-                One team,
-                <br />
-                not five.
-              </h3>
-              <p className="mt-12 max-w-[280px] text-[13px] font-normal leading-relaxed text-bone/70 sm:mt-20 sm:text-[14px]">
-                {BELIEFS[0].body}
-              </p>
-            </div>
-          </article>
+          </svg>
 
-          <article className={`${cardClass} flex flex-col`}>
-            <div className="relative h-[75%] w-full overflow-hidden">
-              <Image
-                src={assetPath("/images/services/ai-automation.webp")}
-                alt=""
-                fill
-                sizes="(min-width: 768px) 33vw, calc(100vw - 32px)"
-                className="object-cover"
-              />
-              <DeferredVideo
-                src={MOTION_MEDIA.why}
-                className="relative z-10 block h-full w-full object-cover"
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-b from-transparent to-[#111112]" />
-            </div>
-            <div className="flex flex-1 items-center justify-start p-6 sm:p-8">
-              <h3 className="text-left text-xl font-normal leading-tight text-bone sm:text-2xl">
-                AI where it wins,
-                <br />
-                hands-on where it counts.
-              </h3>
-            </div>
-          </article>
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+            {operatingSystem.map((item, index) => {
+              const Icon = item.icon;
 
-          <article className={`${cardClass} p-6 sm:p-8`}>
-            <div
-              aria-hidden="true"
-              className="absolute -top-28 -right-28 h-56 w-56 rounded-full bg-ember opacity-25 blur-3xl"
-            />
-            <div className="relative z-10 flex h-full flex-col">
-              <h3 className="text-xl font-normal leading-tight text-bone sm:text-2xl">
-                Paid to move
-                <br />
-                numbers.
-              </h3>
-              <p className="mt-auto max-w-[320px] text-[13px] font-normal leading-relaxed text-bone/70 sm:text-[14px]">
-                {BELIEFS[2].body}
-              </p>
-            </div>
-          </article>
+              return (
+                <article
+                  key={item.title}
+                  className="relative border-t border-onyx/14 pt-7 lg:border-l lg:border-t-0 lg:px-8 lg:first:border-l-0 lg:first:pl-0"
+                >
+                  <div className="relative z-10 grid size-18 place-items-center rounded-full border border-onyx/22 bg-bone text-onyx">
+                    <Icon className="h-7 w-7" strokeWidth={1.45} />
+                  </div>
+                  <div className="mt-8 flex items-baseline gap-4">
+                    <span className="text-[12px] font-bold text-ember">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="text-balance text-[1.45rem] font-black leading-[1] tracking-[-0.03em]">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="mt-4 max-w-[31ch] text-[14px] leading-[1.65] text-ink-muted">
+                    {item.body}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

@@ -1,25 +1,46 @@
 import type { Metadata } from "next";
 import { satoshi } from "./fonts";
-import { assetPath } from "@/lib/utils";
+import { StructuredData } from "@/components/structured-data";
+import { assetPath, SITE_NAME, SITE_URL } from "@/lib/utils";
 import "./globals.css";
 
 const directionContract = `<!--
-THESIS: Six real outcomes share one cinematic focus stage, refusing the unequal accordion and the portfolio grid.
-OWN-WORLD: Onyx, Bone, Ember, sharp equal-ratio media frames, authentic project imagery, and restrained route-line geometry.
-STORY: Move from owned software to designed websites and AI workflow systems, then continue into the full Work archive.
-FIRST VIEWPORT: A compact proof statement opens into a centered crown of identical 16:10 frames with one active project in front.
-FORM: Crown Focus; approved composition A; seed key work-staggered-a-crown.
+THESIS: Proof reaches the founder before a long service pitch, refusing the generic agency hero and delayed portfolio reveal.
+OWN-WORLD: Bone-first hero, Onyx system panel, Ember route-line, sharp media ledgers, Satoshi display, and authentic work assets.
+STORY: Understand the full-stack offer, see real Arup work, self-identify the bottleneck, then choose WhatsApp or the archive.
+FIRST VIEWPORT: Large offer copy sits left, a dark capability-system panel sits right, and the work CTA is visible immediately.
+FORM: Proof-First Founder Diagnostic; approved comp .impeccable/mocks/homepage-founder-diagnostic-a-proof-first.png.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 -->`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Arup Technologies — AI-powered digital agency",
   description:
     "Websites, digital marketing, SEO, software & app development, and AI + workflow automation. Ship faster. Grow smarter.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Arup Technologies",
-    description: "AI-powered digital agency.",
+    title: "Arup Technologies — AI-powered digital agency",
+    description:
+      "Websites, digital marketing, SEO, software & app development, and AI + workflow automation. Ship faster. Grow smarter.",
     type: "website",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    images: [
+      {
+        url: "/generated/hero-systems.webp",
+        alt: "Arup capability study visualizing connected digital systems",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Arup Technologies — AI-powered digital agency",
+    description:
+      "Websites, digital marketing, SEO, software & app development, and AI + workflow automation.",
+    images: ["/generated/hero-systems.webp"],
   },
   manifest: assetPath("/manifest.webmanifest"),
   icons: {
@@ -53,6 +74,39 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${satoshi.variable} h-full`}>
       <body className="min-h-full">
+        <StructuredData
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": `${SITE_URL}/#organization`,
+                name: SITE_NAME,
+                url: SITE_URL,
+                logo: `${SITE_URL}/brand/logo-transparent.webp`,
+                email: "mailto:contact@aruptechnologies.com",
+                telephone: "+91-8950621169",
+                description:
+                  "AI-powered digital agency for websites, marketing, SEO, software, apps, and workflow automation.",
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  contactType: "sales",
+                  telephone: "+91-8950621169",
+                  email: "contact@aruptechnologies.com",
+                  availableLanguage: ["English", "Hindi"],
+                },
+              },
+              {
+                "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
+                name: SITE_NAME,
+                url: SITE_URL,
+                publisher: { "@id": `${SITE_URL}/#organization` },
+                inLanguage: "en-IN",
+              },
+            ],
+          }}
+        />
         <template
           data-impeccable-direction-contract
           dangerouslySetInnerHTML={{ __html: directionContract }}

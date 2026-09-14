@@ -1,5 +1,30 @@
 # Arup Technologies Project Memory
 
+## SEO FOUNDATION PASS — 2026-09-11
+
+The local export now includes server-rendered canonical metadata, page-specific
+Open Graph and Twitter metadata, Organization/WebSite JSON-LD, route-level
+page schema, and generated `robots.txt` plus `sitemap.xml` for the six public
+routes. The build and Impeccable detectors pass. Deployment still needs
+one-hop apex/HTTP origin redirects and publication of the generated `out/`
+contents before Search Console sitemap submission.
+
+## Active hosting and navigation handoff — 2026-08-03
+
+The application targets root-hosted static hosting, not GitHub Pages.
+`next.config.ts` uses `output: "export"`, trailing slashes, and unoptimized
+images, but has no repository `basePath` or `assetPrefix`. The GitHub Pages
+deployment workflow remains removed. `pnpm build` generates the deployable
+website in `out/`; upload its contents to the hosting document root.
+
+Navbar navigation is hardened for same-route clicks and service hash links.
+Every internal navbar click closes the mobile menus; a click on the current
+route scrolls to the top; and a click on a hash on the current route scrolls to
+the matching section while updating the URL. Navbar scrolling is coordinated
+with Lenis when the desktop enhancement is active, and mobile service links
+resolve to the visible `-mobile` sections rather than hidden desktop anchors.
+Cross-route links continue to use Next.js client navigation.
+
 The authoritative detailed project memory is maintained at
 `D:\arup technlogoies\PROJECT_MEMORY.md` in the local workspace. This repository
 copy records the deployment-critical facts so the project remains recoverable
@@ -87,7 +112,10 @@ performed. The full `/work` archive is explicitly a later phase.
 - Keep `output: "export"`, `trailingSlash`, and the Pages base-path handling in
   `next.config.ts` unless hosting changes.
 - Use `assetPath()` from `lib/utils.ts` for public asset URLs.
-- The contact form validates locally and opens a prefilled email draft.
+- The contact form validates locally and posts to `public/api/contact.php`,
+  which delivers through authenticated Zoho SMTP to
+  `contact@aruptechnologies.com`. Hosting supplies the Zoho app password as
+  `ARUP_ZOHO_SMTP_PASSWORD`; the credential is never committed.
 - Do not add server actions or API routes while deploying to GitHub Pages.
 
 ## Required workflow
@@ -101,9 +129,9 @@ performed. The full `/work` archive is explicitly a later phase.
 ## Known launch items
 
 1. WhatsApp CTA configured in `lib/utils.ts` on 2026-07-25.
-2. Confirm `hello@aruptechnologies.com` is an active mailbox.
-3. Add a static-form provider or change hosting if submissions must be stored.
-4. Add testimonials only when real, approved quotes are available.
+2. Configure `ARUP_ZOHO_SMTP_PASSWORD` on HostingRaja, deploy the SMTP endpoint,
+   and run one controlled inquiry to confirm Zoho delivery.
+3. Add testimonials only when real, approved quotes are available.
 
 ## Core decisions not to reverse casually
 

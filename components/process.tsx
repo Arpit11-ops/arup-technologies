@@ -52,13 +52,13 @@ export function Process() {
 
   return (
     <section id="process" className="relative bg-onyx text-bone">
-      <div ref={trackRef} className="motion-safe:lg:h-[260vh]">
+      <div ref={trackRef} className="motion-safe:lg:h-[125vh]">
         <div className="relative overflow-hidden py-24 motion-safe:lg:sticky motion-safe:lg:top-[72px] motion-safe:lg:flex motion-safe:lg:h-[calc(100svh-72px)] motion-safe:lg:flex-col motion-safe:lg:justify-center motion-safe:lg:py-0">
           <div className="signal-contours-dark absolute inset-0 opacity-65" />
           <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
             <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
               <motion.h2 {...titleReveal} className="max-w-[11ch] text-balance text-[clamp(2.8rem,5.8vw,5.4rem)] font-black leading-[0.91] tracking-[-0.04em] motion-safe:lg:text-[min(clamp(2.8rem,5.8vw,5.4rem),10svh)]">
-                One clear route from idea to scale.
+                Clarity to compounding results.
               </motion.h2>
               <motion.div {...copyReveal} className="max-w-[48ch] lg:justify-self-end">
                 <p className="text-[16px] leading-[1.6] text-bone/65">
