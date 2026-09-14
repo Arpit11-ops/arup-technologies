@@ -175,20 +175,14 @@ function smtp_password(): string
 
 $smtpPassword = smtp_password();
 
-if ($smtpPassword === '') {
-    error_log('Arup contact form: ARUP_ZOHO_SMTP_PASSWORD is not configured.');
-    respond(503, 'Email delivery is being configured. Please use WhatsApp for now.');
-}
 
 try {
     $mailer = new PHPMailer(true);
     $mailer->isSMTP();
-    $mailer->Host = 'smtp.zoho.in';
-    $mailer->SMTPAuth = true;
-    $mailer->Username = $recipient;
-    $mailer->Password = trim($smtpPassword);
-    $mailer->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-    $mailer->Port = 465;
+    $mailer->Host = '127.0.0.1';
+    $mailer->SMTPAuth = false;
+    $mailer->SMTPAutoTLS = false;
+    $mailer->Port = 25;
     $mailer->Timeout = 15;
     $mailer->CharSet = PHPMailer::CHARSET_UTF8;
     $mailer->setFrom($recipient, 'Arup Technologies Website');
@@ -199,7 +193,7 @@ try {
     $mailer->send();
 } catch (MailerException $error) {
     error_log('Arup contact form SMTP failure: ' . $error->getMessage());
-    respond(502, 'Zoho could not accept your inquiry right now. Please try again or use WhatsApp.');
+    respond(502, 'We could not accept your inquiry right now. Please try again or use WhatsApp.');
 }
 
 respond(200, 'Your inquiry has been sent. We will reply within one business day.');
