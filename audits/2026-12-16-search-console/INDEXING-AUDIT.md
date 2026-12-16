@@ -58,6 +58,6 @@ Indexing was also requested on 16 Dec for `/work/content-studio/` and `/work/beo
    - Add the website link to the Instagram, Threads and X profiles, and the Facebook page.
    - Ask Beosam and Brahhm for a credit link ("Website by Arup Technologies") in their site footers or About pages.
    - Create a Google Business Profile if eligible, and check Shopify Partner Directory eligibility.
-3. **Strengthen internal links to the two unindexed services.** Done 16 Dec for the homepage: descriptive links beside Selected work. The How we work page is still to do.
+3. **Strengthen internal links to the two unindexed services.** Done 16 Dec: descriptive links beside Selected work on the homepage, and an In practice section on How we work linking both services and their case studies.
 4. **Leave the "failed" validations alone.** The redirect and asset groups are correct as they are.
-5. **Stop deploying unchanged files.** Deploys now use `rsync --checksum` (from 16 Dec), so unchanged files keep their date. A change to shared CSS or JavaScript still touches every page, because every page references the new file name.
+5. **Stop deploying unchanged files.** Deploys now use `rsync --checksum` (from 16 Dec), so unchanged files keep their date. In practice this saves little: each Next.js build gives every page a new build ID and new script file names, so almost every file changes on any release. Treat `Last-Modified` as release-level, not page-level.
