@@ -417,6 +417,87 @@ export const WORK_PROJECTS: WorkProject[] = [
     featured: false,
   },
   {
+    slug: "gt-drive",
+    name: "GT Drive",
+    category: "Electric vehicle brand website",
+    summary:
+      "A brand website for Houstan Innovations’ GT Drive electric scooters, with a page for every model, dealer applications and service support.",
+    role: "Website design and development by Arup.",
+    services: ["Website design", "Next.js development", "Dealer enquiry form"],
+    group: "Websites",
+    media: [
+      {
+        src: "/work/snapshots/gt-drive-desktop.webp",
+        alt: "GT Drive website homepage featuring the GT Flying High electric scooter",
+        width: 1424,
+        height: 810,
+      },
+      {
+        src: "/work/snapshots/gt-drive-mobile.webp",
+        alt: "GT Drive website on a phone, showing the GT Flying High scooter",
+        width: 390,
+        height: 844,
+        fit: "contain",
+      },
+    ],
+    liveHref: "https://gtdrivepro.com/",
+    featured: false,
+  },
+  {
+    slug: "akash-tech",
+    name: "Akash Technologies",
+    category: "IT systems integrator website",
+    summary:
+      "A website presenting Akash Technologies’ IT infrastructure, security and connectivity services for enterprise and government.",
+    role: "Website design and development by Arup.",
+    services: ["Website design", "Next.js development"],
+    group: "Websites",
+    media: [
+      {
+        src: "/work/snapshots/akash-tech-desktop.webp",
+        alt: "Akash Technologies website homepage introducing its enterprise IT services",
+        width: 1424,
+        height: 810,
+      },
+      {
+        src: "/work/snapshots/akash-tech-mobile.webp",
+        alt: "Akash Technologies website on a phone",
+        width: 390,
+        height: 844,
+        fit: "contain",
+      },
+    ],
+    liveHref: "https://akashtech.in.net/",
+    featured: false,
+  },
+  {
+    slug: "sonipat-news",
+    name: "Sonipat News",
+    category: "Hindi news website",
+    summary:
+      "A Hindi-language local news website for Sonipat district, with sections for local, national, world, politics and business news.",
+    role: "WordPress design, development and hosting by Arup.",
+    services: ["WordPress development", "News publishing", "Hosting"],
+    group: "Websites",
+    media: [
+      {
+        src: "/work/snapshots/sonipat-news-desktop.webp",
+        alt: "Sonipat News homepage with the latest Hindi news stories",
+        width: 1424,
+        height: 810,
+      },
+      {
+        src: "/work/snapshots/sonipat-news-mobile.webp",
+        alt: "Sonipat News homepage on a phone",
+        width: 390,
+        height: 844,
+        fit: "contain",
+      },
+    ],
+    liveHref: "https://sonipatnews.in/",
+    featured: false,
+  },
+  {
     slug: "hrms",
     name: "Human Resource Management System",
     category: "HR operations software",
