@@ -60,6 +60,8 @@ Two manual English-language AI Mode searches from India surfaced other agencies 
 
 Seek a client-approved project mention and testimonial that give Arup Technologies credit on a relevant external page. Check Shopify Partner Directory eligibility before pursuing a listing. These are opportunities for buyers and search engines to verify what Arup delivered. [Shopify directory eligibility](https://help.shopify.com/en/partners/grow-your-business/partner-directory/join) · [Google on attribution](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality)
 
+The fixed question set, method and log are in [audits/ai-mode-tracking/](audits/ai-mode-tracking/README.md). Run the first full check before the December 22 review.
+
 Use Search Console's Generative AI performance report, when it has enough data, to compare clicks and impressions by page and country. It combines link activity from AI Mode and AI Overviews. Use a fixed set of non-branded Google AI Mode questions in India, the US and the UK to record observed brand mentions, links to Arup and cited domains in the answers. OpenSEO's AI Visibility Audit supports a dedicated Google AI Mode tracker. The AI Prompt Research skill can suggest additional question themes from its US-English dataset. [Search Console reporting](https://support.google.com/webmasters/answer/16984139) · [OpenSEO project](https://app.openseo.so/p/29ebd708-c773-453a-a62e-848be3c71269)
 
 ## Research, write and verify
