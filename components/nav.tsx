@@ -7,9 +7,15 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/content";
+import { HOSTING_PATH } from "@/lib/hosting";
 import { SERVICES } from "@/lib/services";
 import { WHATSAPP_HREF, assetPath, cn } from "@/lib/utils";
 import { motionEase, useMotionReady } from "./motion-primitives";
+
+const pageLinks = [
+  { href: HOSTING_PATH, label: "Hosting" },
+  ...NAV_LINKS.filter((link) => link.href !== "/services"),
+];
 
 export function Nav() {
   const pathname = usePathname();
@@ -58,7 +64,6 @@ export function Nav() {
     setServicesOpen(false);
   }, [pathname]);
 
-  const pageLinks = NAV_LINKS.filter((link) => link.href !== "/services");
   const servicesActive = pathname === "/services";
 
   return (

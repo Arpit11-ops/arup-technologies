@@ -36,7 +36,7 @@ export function ServiceDetail({ service, index, dark, reverse }: Props) {
       <div className={cn("mx-auto grid max-w-[1440px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-12", reverse && "lg:[&>*:first-child]:order-2")}>
         <motion.div {...contentReveal} className="max-w-[610px]">
           <p className={cn("text-[13px] font-bold", dark ? "text-ember" : "text-ember-deep")}>{service.short}</p>
-          <h2 className="mt-5 text-balance text-[clamp(3rem,6vw,5.7rem)] font-black leading-[0.9] tracking-[-0.04em]">{service.name}</h2>
+          <h2 className="mt-5 text-balance text-[clamp(2.4rem,4.8vw,4.6rem)] font-black leading-[0.9] tracking-[-0.04em]">{service.name}</h2>
           <p className={cn("mt-7 max-w-[55ch] text-[17px] leading-[1.62]", dark ? "text-bone/68" : "text-onyx/66")}>{service.long}</p>
 
           <ul className={cn("mt-9 grid gap-0 border-y", dark ? "border-bone/18" : "border-onyx/15")}>
@@ -90,3 +90,4 @@ export function ServiceDetail({ service, index, dark, reverse }: Props) {
     </section>
   );
 }
+

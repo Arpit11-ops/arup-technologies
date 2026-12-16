@@ -1,4 +1,6 @@
 allowBuilds:
+  '@astryxdesign/core': false
+  '@astryxdesign/cli': false
   sharp: true
   unrs-resolver: true
 onlyBuiltDependencies:

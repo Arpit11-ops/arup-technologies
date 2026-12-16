@@ -1,0 +1,52 @@
+.hero,.details,.media,.formSection {
+  width: min(1180px, calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+}
+.hero { padding-block: clamp(125px, 15vw, 208px) clamp(53px, 7vw, 95px); text-align: center; }
+.hero h1 { max-width: 15ch; margin: 15px auto 0; font-size: clamp(3.35rem, 8vw, 7rem) !important; letter-spacing: -.067em !important; line-height: .94 !important; font-weight: 500; }
+.hero > p:last-of-type { max-width: 57ch; margin: 23px auto 0; color: var(--muted); font-size: clamp(16px, 1.7vw, 20px); line-height: 1.5; }
+.hero > div { margin-top: 25px; }
+.media { position: relative; min-height: 205px; aspect-ratio: 1.78; overflow: hidden; border: 1px solid #20170f20; border-radius: 16px; background: #e9e3df; }
+.media img { object-fit: contain; }
+.media[data-portrait="true"] { aspect-ratio: 1.65; }
+.details { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); align-items: start; gap: clamp(24px, 7vw, 95px); padding-block: clamp(44px, 7vw, 100px); border-top: 1px solid #16161625; }
+.details h2,.formSection h2 { margin-top: 13px; font-size: clamp(2.38rem, 4.7vw, 4.4rem) !important; font-weight: 500; }
+.detailBody { display: grid; gap: 15px; font-size: 16px; color: var(--muted); }
+.detailBody h3 { color: var(--ink); }
+.detailBody > ul { display: grid; gap: 0; }
+.detailBody > ul > li, .detailBody > ol > li { padding: 14px 0; border-bottom: 1px solid #1a171523; }
+.detailBody > ol { list-style: decimal-leading-zero; padding-left: 27px; }
+.detailBody > ol > li::marker { color: #9c371c; font-weight: 900; }
+.detailBody a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--ember); text-underline-offset: 4px; }
+.detailBody details { padding: 13px 16px; border: 1px solid #1616162a; border-radius: 10px; color: var(--ink); background: #fff; }
+.detailBody details summary { cursor: pointer; font-weight: 700; }
+.detailBody details p, .detailBody article p, .detailBody li p { margin-top: 6px; color: var(--muted); }
+.alternateMedia { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: min(1180px, calc(100% - var(--gutter) * 2)); margin: 25px auto clamp(35px,6vw,80px); }
+.alternateMedia > div { width: 100%; }
+.formSection { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: start; gap: clamp(24px,6vw,80px); padding-block: 35px clamp(64px,10vw,130px); }
+.formSection > div > p:not(:first-child) { color: var(--muted); margin-top: 17px; max-width: 37ch; }
+.formSection > div > a { margin-top: 18px; }
+.form { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 17px; padding: clamp(17px,3vw,35px); border: 1px solid #241a152b; border-radius: 16px; background: #fff; }
+.form label { display: grid; gap: 7px; color: var(--ink); font-size: 13px; font-weight: 900; }
+.form :is(input,select,textarea):not([type="hidden"]) { width: 100%; min-height: 46px; padding: 10px; border: 1px solid #241a1530; border-radius: 7px; background: #f9f7f4; color: var(--ink); font-size: 16px; font-weight: 500; }
+.form :is(input,select,textarea):focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+.form textarea { min-height: 132px; resize: vertical; }
+.formWide { grid-column: 1/-1; }
+.spamField { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(100%); }
+.formStatus { color: var(--muted); font-size: 14px; }
+.form button { justify-self: start; cursor: pointer; }
+.form button:disabled { opacity: .55; cursor: wait; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero > :nth-child(2) { animation: inner-in .6s var(--ease) both; }
+  .hero > :nth-child(n+3) { animation: inner-in .6s var(--ease) .09s both; }
+  @supports (animation-timeline: view()) {
+    .media { animation: inner-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@keyframes inner-in { from { opacity: .22; translate: 0 20px; } }
+@media (max-width:720px) {
+  .details,.formSection,.alternateMedia { grid-template-columns: 1fr; }
+  .hero { padding-top: 115px; }
+  .form { grid-template-columns: 1fr; }
+}

@@ -23,6 +23,7 @@ const diagnosticItems = [
     body: "Automate repeated work, connect data, and reduce the handoffs that slow teams down.",
     services: ["AI automation", "Integrations", "Internal tools"],
     icon: Workflow,
+    href: "/ai-workflow-automation/",
   },
 ];
 
@@ -126,6 +127,15 @@ function DiagnosticCard({
           ))}
         </div>
       </div>
+      {"href" in item && item.href ? (
+        <Link
+          href={item.href}
+          className="mt-6 inline-flex min-h-12 items-center gap-2 text-[13px] font-bold text-ember-deep underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+        >
+          Explore the workflow approach
+          <ArrowUpRight className="h-4 w-4" />
+        </Link>
+      ) : null}
     </motion.article>
   );
 }

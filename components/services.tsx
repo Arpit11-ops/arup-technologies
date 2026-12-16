@@ -93,13 +93,13 @@ export function Services() {
         <div className="signal-spotlight-light pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2" />
         <header className="grid shrink-0 gap-5 border-b border-onyx/15 pb-6 lg:grid-cols-[1fr_auto] lg:items-end lg:pb-[clamp(1rem,2.6svh,2rem)]">
           <div>
-            <h2 className="max-w-[12ch] text-balance text-[clamp(2.8rem,5.7vw,5.4rem)] font-black leading-[0.86] tracking-[-0.04em] lg:mt-[clamp(.5rem,1.5svh,1.25rem)]">
-              Six services. One accountable stack.
+            <h2 className="max-w-[12ch] text-balance text-[clamp(2.5rem,5vw,4.9rem)] font-black leading-[0.86] tracking-[-0.04em] lg:mt-[clamp(.5rem,1.5svh,1.25rem)]">
+              Digital services for growing businesses.
             </h2>
           </div>
           <div className="lg:max-w-[29rem] lg:pb-1">
             <p className="text-[15px] leading-[1.55] text-ink-muted">
-              Strategy, websites, search, campaigns, products, apps, and automation stay connected so the work does not fracture between vendors.
+              Bring us your website, marketplace catalogue, campaign, product or an operation that needs automating.
             </p>
             <Link
               href="/services"
@@ -141,6 +141,7 @@ function DesktopLightbox({
   onSelect: (index: number) => void;
 }) {
   const service = SERVICES[activeIndex];
+  const capabilityArt = SERVICE_ART[activeIndex];
 
   return (
     <div className="hidden min-h-0 flex-1 grid-cols-[minmax(0,0.93fr)_minmax(31rem,1.07fr)] gap-[clamp(2rem,5vw,6rem)] pt-[clamp(1rem,3svh,2.5rem)] lg:grid">
@@ -165,8 +166,8 @@ function DesktopLightbox({
             style={animate ? { y: imageY } : undefined}
           >
             <Image
-              src={assetPath(SERVICE_ART[activeIndex])}
-              alt={`Arup ${service.name} capability study`}
+              src={assetPath(capabilityArt ?? service.mockup.src)}
+              alt={capabilityArt ? `Arup ${service.name} capability study` : service.mockup.alt}
               fill
               priority={activeIndex === 0}
               sizes="(min-width: 1440px) 700px, 45vw"
@@ -182,7 +183,7 @@ function DesktopLightbox({
               transition={{ duration: 0.5, delay: 0.18, ease: motionEase }}
               className="max-w-[28ch] text-[12px] font-bold uppercase leading-[1.45] tracking-[0.12em] text-bone/78"
             >
-              Arup capability study / {service.name}
+              {capabilityArt ? `Arup capability study / ${service.name}` : service.mockup.caption}
             </motion.p>
             <span className="text-[11px] font-bold text-ember">
               {String(activeIndex + 1).padStart(2, "0")}
@@ -238,7 +239,7 @@ function DesktopLightbox({
           <div className="flex items-center justify-between gap-5">
             <p className="max-w-[40ch] text-[13px] leading-[1.5] text-ink-muted">{service.short}</p>
             <Link
-              href={`/services#${service.slug}`}
+              href={`/services/${service.slug}/`}
               className="shrink-0 text-[12px] font-bold text-onyx underline decoration-ember decoration-1 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"
             >
               View service
@@ -262,30 +263,31 @@ function MobileLightbox() {
 
 function MobileServiceCard({ index }: { index: number }) {
   const service = SERVICES[index];
+  const capabilityArt = SERVICE_ART[index];
   const reveal = useScrollReveal({ delay: 0.04, distance: 28, blur: 6 });
 
   return (
     <motion.article {...reveal} className="border-t border-onyx/15 pt-4">
       <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em]">
         <span className="text-ember">{String(index + 1).padStart(2, "0")}</span>
-        <span className="text-ink-muted">Arup capability study</span>
+        <span className="text-ink-muted">{capabilityArt ? "Arup capability study" : service.mockup.caption}</span>
       </div>
       <div className="relative mt-4 aspect-[4/5] overflow-hidden bg-slate">
         <Image
-          src={assetPath(SERVICE_ART[index])}
-          alt={`Arup ${service.name} capability study`}
+          src={assetPath(capabilityArt ?? service.mockup.src)}
+          alt={capabilityArt ? `Arup ${service.name} capability study` : service.mockup.alt}
           fill
           sizes="(min-width: 640px) 560px, calc(100vw - 40px)"
           className="object-cover"
         />
       </div>
-      <h3 className="mt-6 text-balance text-[clamp(2.7rem,13vw,5rem)] font-black leading-[0.86] tracking-[-0.05em]">
+      <h3 className="mt-6 text-balance text-[clamp(2.4rem,10vw,4.4rem)] font-black leading-[0.86] tracking-[-0.05em]">
         {service.name}
       </h3>
       <div className="mt-5 flex items-end justify-between gap-6 border-t border-onyx/12 pt-4">
         <p className="max-w-[27ch] text-[14px] leading-[1.55] text-ink-muted">{service.short}</p>
         <Link
-          href={`/services#${service.slug}`}
+          href={`/services/${service.slug}/`}
           aria-label={`View ${service.name}`}
           className="grid h-11 w-11 shrink-0 place-items-center bg-ember text-onyx focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-onyx"
         >
@@ -295,3 +297,4 @@ function MobileServiceCard({ index }: { index: number }) {
     </motion.article>
   );
 }
+

@@ -20,14 +20,55 @@
 html {
   scroll-behavior: smooth;
   background: var(--color-onyx);
+  overflow-x: clip;
+  scrollbar-gutter: stable;
 }
 
 body {
   background: var(--color-bone);
   color: var(--color-onyx);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Site-wide type lock: page-specific classes can shape spacing and weight,
+   while the semantic heading tier stays consistent across every route. */
+h1 {
+  font-size: clamp(2.7rem, 4.6vw, 5.2rem) !important;
+  line-height: 0.92 !important;
+  letter-spacing: -0.045em !important;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.5vw, 3.6rem) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.035em !important;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.8rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Large display copy is occasionally represented by a paragraph so it can
+   participate in motion. Keep that copy on the same H1 scale. */
+p[class*="font-black"][class*="text-[clamp(2."] {
+  font-size: clamp(2.7rem, 4.6vw, 5.2rem) !important;
+  line-height: 0.92 !important;
+  letter-spacing: -0.045em !important;
 }
 
 a,

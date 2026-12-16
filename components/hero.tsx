@@ -40,7 +40,7 @@ export function Hero() {
               <div className="relative z-10">
                 <motion.h1
                   {...reveal(0.1, 34)}
-                  className="text-[clamp(3.1rem,5vw,6rem)] font-black leading-[0.88] tracking-[-0.04em]"
+                  className="text-[clamp(2.7rem,4.4vw,4.9rem)] font-black leading-[0.88] tracking-[-0.04em]"
                 >
                   <span className="block whitespace-nowrap">One team for</span>
                   <span className="block whitespace-nowrap text-ember">the full stack.</span>
@@ -130,7 +130,7 @@ export function Hero() {
               </div>
 
               <motion.div {...reveal(0.2)}>
-                <p className="max-w-[24ch] text-[clamp(1.75rem,3vw,3.15rem)] font-black leading-[0.93] tracking-[-0.05em]">Six capabilities. One clear direction.</p>
+                <p className="max-w-[24ch] text-[clamp(1.75rem,3vw,3.15rem)] font-black leading-[0.93] tracking-[-0.05em]">One team for your digital work.</p>
                 <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-onyx/14 pt-5 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted sm:grid-cols-3">
                   {services.map((service) => <span key={service} className="flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 bg-ember" />{service}</span>)}
                 </div>
@@ -142,3 +142,5 @@ export function Hero() {
     </section>
   );
 }
+
+

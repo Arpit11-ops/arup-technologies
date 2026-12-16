@@ -118,7 +118,7 @@ export function AboutContent() {
           >
             <h2
               id="beliefs-heading"
-              className="max-w-[11ch] text-balance text-[clamp(2.8rem,5.5vw,5.5rem)] font-black leading-[0.92] tracking-[-0.04em] lg:col-span-8"
+              className="max-w-[11ch] text-balance text-[clamp(2.5rem,5vw,4.9rem)] font-black leading-[0.92] tracking-[-0.04em] lg:col-span-8"
             >
               What stays true when the brief changes.
             </h2>
@@ -189,7 +189,7 @@ function CapabilityExplorer() {
         <div className="grid gap-8 border-b border-onyx/15 pb-14 lg:grid-cols-12 lg:items-end lg:pb-18">
           <h2
             id="capability-explorer-heading"
-            className="max-w-[12ch] text-balance text-[clamp(2.8rem,5.2vw,5.2rem)] font-black leading-[0.93] tracking-[-0.04em] text-onyx lg:col-span-8"
+            className="max-w-[12ch] text-balance text-[clamp(2.5rem,4.8vw,4.8rem)] font-black leading-[0.93] tracking-[-0.04em] text-onyx lg:col-span-8"
           >
             The stack, seen as one system.
           </h2>
@@ -476,7 +476,7 @@ function OperatingNetwork() {
 
       <div className="relative hidden min-h-[520px] grid-cols-[1fr_180px_1fr] items-center gap-10 lg:grid">
         <OperatingNode
-          city="Bengaluru"
+          city="Sonipat"
           note="Product, engineering, and automation"
         />
 
@@ -503,7 +503,7 @@ function OperatingNetwork() {
       <div className="relative grid gap-16 pl-10 lg:hidden">
         <div className="absolute bottom-12 left-[43px] top-12 w-px bg-ember/80" />
         <OperatingNode
-          city="Bengaluru"
+          city="Sonipat"
           note="Product, engineering, and automation"
         />
         <div className="relative z-[1] flex flex-col items-start">
@@ -604,3 +604,4 @@ function OperatingNode({
     </div>
   );
 }
+

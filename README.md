@@ -1,8 +1,7 @@
 # Arup Technologies Website
 
-Premium four-page marketing website for Arup Technologies, an AI-powered
-digital agency covering websites, marketing, SEO, software, apps, and workflow
-automation.
+Arup Technologies' public studio site, including services, marketplace listings,
+case studies, and enquiries.
 
 ## Project links
 
@@ -33,19 +32,18 @@ Open `http://localhost:3000`.
 pnpm build
 ```
 
-The deployable website is generated in `out/`. Upload the contents of that
-directory to the hosting account's document root, such as `public_html/` or
-`www/`. The host must serve directory indexes so `/services/` resolves to
-`/services/index.html`.
-
-This export is rooted at `/`. It has no GitHub Pages base path and no GitHub
-Pages deployment workflow.
+The static build is generated in `out/`. The live nginx site serves directory
+indexes from `/home/aruptechnologies/public_html`. Keep the live `api/`,
+`.well-known/`, and host-managed files when deploying a static release. Back up
+the document root before overwriting site files. Exclude the local `api/`,
+component-library previews, and `.htaccess` from the release package.
 
 ## Important
 
 - The WhatsApp CTA is configured in `lib/utils.ts`.
 - The public contact address is `contact@aruptechnologies.com`.
-- The contact form posts to `public/api/contact.php`, which uses authenticated
-  Zoho SMTP. Configure the hosting-only `ARUP_ZOHO_SMTP_PASSWORD` environment
-  variable with a Zoho app password; never commit the credential.
+- The contact form posts to `/api/contact.php`. Production uses the existing
+  Postfix-backed PHP endpoint, which is maintained separately from the export.
+- The public sitemap is derived from the service and work entries. Public agent
+  guides live in `public/AGENTS.md` and `public/llms.txt`.
 - Read [PROJECT_MEMORY.md](PROJECT_MEMORY.md) before substantial changes.

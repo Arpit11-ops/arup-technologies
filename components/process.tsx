@@ -57,7 +57,7 @@ export function Process() {
           <div className="signal-contours-dark absolute inset-0 opacity-65" />
           <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
             <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
-              <motion.h2 {...titleReveal} className="max-w-[11ch] text-balance text-[clamp(2.8rem,5.8vw,5.4rem)] font-black leading-[0.91] tracking-[-0.04em] motion-safe:lg:text-[min(clamp(2.8rem,5.8vw,5.4rem),10svh)]">
+              <motion.h2 {...titleReveal} className="max-w-[11ch] text-balance text-[clamp(2.5rem,5vw,4.8rem)] font-black leading-[0.91] tracking-[-0.04em] motion-safe:lg:text-[min(clamp(2.5rem,5vw,4.8rem),10svh)]">
                 Clarity to compounding results.
               </motion.h2>
               <motion.div {...copyReveal} className="max-w-[48ch] lg:justify-self-end">
@@ -258,3 +258,4 @@ function DesktopProcessMarker({
     </div>
   );
 }
+

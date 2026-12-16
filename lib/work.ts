@@ -1,3 +1,11 @@
+type WorkMedia = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  fit?: "cover" | "contain";
+};
+
 export type WorkProject = {
   slug: string;
   name: string;
@@ -6,13 +14,7 @@ export type WorkProject = {
   role: string;
   services: string[];
   group: "Websites" | "Software" | "Marketing" | "Commerce operations";
-  media: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-    fit?: "cover" | "contain";
-  }[];
+  media: [WorkMedia, WorkMedia, ...WorkMedia[]];
   liveHref?: string;
   featured: boolean;
 };
@@ -28,6 +30,26 @@ export type LandingWorkProject = {
     alt: string;
   };
 };
+
+export const BEOSAM_STOREFRONT = {
+  src: "/work/snapshots/beosam-desktop.webp",
+  alt: "Beosam’s live Shopify storefront featuring its Signature collection",
+  width: 1440,
+  height: 810,
+};
+
+export const BEOSAM_MOBILE_STOREFRONT = {
+  src: "/work/snapshots/beosam-mobile.webp",
+  alt: "Beosam’s mobile Shopify storefront with its Signature collection and shopping categories",
+  width: 585,
+  height: 1266,
+};
+
+export const BEOSAM_AJIO_URL = "https://www.ajio.com/b/beosam";
+
+export function workProjectHref(slug: string) {
+  return slug === "beosam" ? "/work/beosam/" : `/work/#${slug}`;
+}
 
 export const LANDING_WORK: LandingWorkProject[] = [
   {
@@ -70,7 +92,7 @@ export const LANDING_WORK: LandingWorkProject[] = [
     category: "Professional services website",
     role: "Website design by Arup.",
     media: {
-      src: "/work/jkuber-website.webp",
+      src: "/work/snapshots/jkuber-desktop.webp",
       alt: "JKuber professional services website home page",
     },
   },
@@ -81,7 +103,7 @@ export const LANDING_WORK: LandingWorkProject[] = [
     category: "Education website",
     role: "Website strategy, interface design, and development.",
     media: {
-      src: "/work/nomorechemfear-website-hero.webp",
+      src: "/work/snapshots/nomorechemfear-desktop.webp",
       alt: "NoMoreChemFear website hero introducing its confidence-led chemistry coaching approach",
     },
   },
@@ -110,10 +132,17 @@ export const WORK_PROJECTS: WorkProject[] = [
     group: "Websites",
     media: [
       {
-        src: "/work/nomorechemfear-website-hero.webp",
+        src: "/work/snapshots/nomorechemfear-desktop.webp",
         alt: "NoMoreChemFear website hero introducing its confidence-led chemistry coaching approach",
-        width: 1800,
-        height: 720,
+        width: 1440,
+        height: 810,
+      },
+      {
+        src: "/work/snapshots/nomorechemfear-mobile.webp",
+        alt: "NoMoreChemFear’s mobile homepage with chemistry coaching and demo-class links",
+        width: 585,
+        height: 1266,
+        fit: "contain",
       },
     ],
     liveHref: "https://nomorechemfear.com/",
@@ -122,20 +151,13 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     slug: "beosam",
     name: "Beosam",
-    category: "Shopify operations",
+    category: "Shopify & marketplace listings",
     summary:
-      "Ongoing maintenance and storefront support for a live premium clothing store built by another team and now managed by Arup.",
-    role: "Shopify maintenance, technical support, and storefront operations.",
-    services: ["Shopify maintenance", "Technical support", "Store operations"],
+      "Shopify storefront development, product catalogue work and marketplace listings for a clothing brand.",
+    role: "Shopify theme design, development, commerce operations and marketplace listings.",
+    services: ["Shopify development", "Catalogue management", "Marketplace listings"],
     group: "Commerce operations",
-    media: [
-      {
-        src: "/work/beosam-shopify-storefront.webp",
-        alt: "Beosam Shopify storefront showing its current end-of-season collection campaign",
-        width: 1280,
-        height: 720,
-      },
-    ],
+    media: [BEOSAM_STOREFRONT, { ...BEOSAM_MOBILE_STOREFRONT, fit: "contain" }],
     liveHref: "https://beosam.com/",
     featured: true,
   },
@@ -150,10 +172,16 @@ export const WORK_PROJECTS: WorkProject[] = [
     group: "Websites",
     media: [
       {
-        src: "/work/picl-website-updated.webp",
+        src: "/work/snapshots/picl-desktop.webp",
         alt: "PICL website hero presenting the company as an IT systems integrator since 1995",
-        width: 1274,
-        height: 717,
+        width: 1440,
+        height: 810,
+      },
+      {
+        src: "/work/snapshots/picl-macbook.webp",
+        alt: "PICL’s website shown on a MacBook",
+        width: 1008,
+        height: 672,
       },
     ],
     liveHref: "https://picl.co.in/",
@@ -174,6 +202,12 @@ export const WORK_PROJECTS: WorkProject[] = [
         alt: "Content Studio shown across desktop and tablet with its human-review workflow",
         width: 1568,
         height: 1003,
+      },
+      {
+        src: "/work/snapshots/content-studio-office.webp",
+        alt: "Content Studio’s dashboard shown on a laptop in a studio workspace",
+        width: 1008,
+        height: 672,
       },
     ],
     featured: true,
@@ -225,6 +259,12 @@ export const WORK_PROJECTS: WorkProject[] = [
         width: 1675,
         height: 939,
       },
+      {
+        src: "/work/snapshots/urban-saints-website-preview.webp",
+        alt: "Urban Saints’ corporate wellness website in a browser mockup",
+        width: 1008,
+        height: 672,
+      },
     ],
     featured: false,
   },
@@ -238,12 +278,19 @@ export const WORK_PROJECTS: WorkProject[] = [
     group: "Websites",
     media: [
       {
-        src: "/work/valuewaves-website.webp",
+        src: "/work/snapshots/valuewaves-desktop.webp",
         alt: "ValueWaves business website home page",
-        width: 1674,
-        height: 939,
+        width: 1440,
+        height: 810,
+      },
+      {
+        src: "/work/snapshots/valuewaves-solutions.webp",
+        alt: "ValueWaves’ digital growth and online presence solutions",
+        width: 1008,
+        height: 672,
       },
     ],
+    liveHref: "https://valuewaves.in/",
     featured: false,
   },
   {
@@ -261,6 +308,12 @@ export const WORK_PROJECTS: WorkProject[] = [
         width: 1674,
         height: 939,
       },
+      {
+        src: "/work/snapshots/surender-law-firm-website-preview.webp",
+        alt: "Surender Law Firm’s homepage in a browser mockup",
+        width: 1008,
+        height: 672,
+      },
     ],
     featured: false,
   },
@@ -268,18 +321,25 @@ export const WORK_PROJECTS: WorkProject[] = [
     slug: "jkuber",
     name: "JKuber",
     category: "Professional services website",
-    summary: "A high-contrast professional services website designed for JKuber.",
+    summary: "A website designed to present JKuber’s consulting services and direct visitors to a first consultation.",
     role: "Website design by Arup.",
     services: ["Website design"],
     group: "Websites",
     media: [
       {
-        src: "/work/jkuber-website.webp",
+        src: "/work/snapshots/jkuber-desktop.webp",
         alt: "JKuber professional services website home page",
-        width: 1674,
-        height: 939,
+        width: 1440,
+        height: 810,
+      },
+      {
+        src: "/work/snapshots/jkuber-tablet.webp",
+        alt: "JKuber’s consulting website shown on a handheld tablet",
+        width: 1008,
+        height: 672,
       },
     ],
+    liveHref: "https://jkuber.com/",
     featured: false,
   },
   {
@@ -297,25 +357,38 @@ export const WORK_PROJECTS: WorkProject[] = [
         width: 1675,
         height: 939,
       },
+      {
+        src: "/work/snapshots/aalokik-website-preview.webp",
+        alt: "Aalokik’s business website in a browser mockup",
+        width: 1008,
+        height: 672,
+      },
     ],
     featured: false,
   },
   {
     slug: "kristell",
     name: "Kristell",
-    category: "Commerce website",
-    summary: "A commerce website experience designed for Kristell.",
+    category: "Telecom website",
+    summary: "A website designed to present Kristell’s telecom services.",
     role: "Website design by Arup.",
     services: ["Website design"],
     group: "Websites",
     media: [
       {
-        src: "/work/kristell-website.webp",
-        alt: "Kristell commerce website home page",
-        width: 1675,
-        height: 939,
+        src: "/work/snapshots/kristell-desktop.webp",
+        alt: "Kristell’s telecom services website homepage",
+        width: 1440,
+        height: 810,
+      },
+      {
+        src: "/work/snapshots/kristell-services.webp",
+        alt: "Kristell’s telecom services section",
+        width: 1008,
+        height: 672,
       },
     ],
+    liveHref: "https://kristell.in/",
     featured: false,
   },
   {
@@ -332,6 +405,12 @@ export const WORK_PROJECTS: WorkProject[] = [
         alt: "Sanitized Human Resource Management System dashboard with fictional workforce data",
         width: 1754,
         height: 896,
+      },
+      {
+        src: "/work/snapshots/hrms-monitor.webp",
+        alt: "The HR management dashboard displayed on a monitor in a workplace mockup",
+        width: 1008,
+        height: 672,
       },
     ],
     featured: false,
@@ -350,6 +429,12 @@ export const WORK_PROJECTS: WorkProject[] = [
         alt: "Sanitized Employee Management System dashboard with fictional employee data",
         width: 1764,
         height: 892,
+      },
+      {
+        src: "/work/snapshots/employee-management-overview.webp",
+        alt: "A closer view of the sanitized employee management dashboard’s workforce metrics and alerts",
+        width: 1008,
+        height: 672,
       },
     ],
     featured: false,

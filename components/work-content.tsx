@@ -126,7 +126,7 @@ export function WorkContent() {
 
       <section className="bg-onyx px-5 py-20 text-bone sm:px-8 lg:px-12 lg:py-28">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-10 border-y border-bone/18 py-10 lg:flex-row lg:items-end">
-          <h2 className="max-w-[12ch] text-balance text-[clamp(3.2rem,7vw,6.8rem)] font-black leading-[0.86] tracking-[-0.055em]">
+          <h2 className="max-w-[12ch] text-balance text-[clamp(2.8rem,6vw,5.8rem)] font-black leading-[0.86] tracking-[-0.055em]">
             Have a system worth <span className="text-ember">building?</span>
           </h2>
           <div className="lg:max-w-[29rem]">
@@ -201,6 +201,16 @@ function ArchiveProject({ project, index }: { project: WorkProject; index: numbe
           <ArrowUpRight className="h-4 w-4 text-ember transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
         </a>
       )}
+      {project.slug === "beosam" && (
+        <Link
+          href="/work/beosam/"
+          className="ml-5 mt-5 inline-flex min-h-11 items-center gap-2 text-[12px] font-black text-onyx underline decoration-ember underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+        >
+          Read case study
+          <ArrowUpRight className="h-4 w-4 text-ember" />
+        </Link>
+      )}
     </motion.article>
   );
 }
+

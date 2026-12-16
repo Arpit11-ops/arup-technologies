@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arup premium component shortlist</title>
+  <style>
+    @font-face{font-family:Satoshi;src:url('/fonts/Satoshi-400.woff2')}@font-face{font-family:Satoshi;src:url('/fonts/Satoshi-700.woff2');font-weight:700}@font-face{font-family:Satoshi;src:url('/fonts/Satoshi-900.woff2');font-weight:900}
+    :root{--onyx:#0A0A0A;--bone:#F5F1EB;--ember:#EA5B2E;--muted:#575757;--rule:rgba(10,10,10,.16);--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bone);color:var(--onyx);font-family:Satoshi,system-ui,sans-serif;line-height:1.5}a{color:inherit}button{font:inherit}::selection{background:var(--ember);color:#fff}
+    .shell{max-width:1240px;margin:auto;padding:0 clamp(20px,4vw,56px)}.meta{font:12px/1.4 var(--mono);letter-spacing:.02em;color:var(--muted)}.rule{border-color:var(--rule)}
+    header{border-bottom:1px solid var(--rule);padding:18px 0;display:flex;justify-content:space-between;gap:24px;align-items:center}.brand{font-weight:900;letter-spacing:-.04em;font-size:1.25rem}.brand i{color:var(--ember);font-style:normal}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font:12px var(--mono);text-decoration:none;color:var(--muted)}nav a:hover,nav a:focus{color:var(--ember)}
+    .intro{padding:76px 0 64px;border-bottom:1px solid var(--rule)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.8rem,7vw,6rem);line-height:.94;letter-spacing:-.04em;max-width:12ch}h1 em,h2 em{color:var(--ember);font-style:normal}.intro-copy{max-width:58ch;margin-top:28px;font-size:1.08rem}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}.summary div{border-top:1px solid var(--onyx);padding-top:12px}.summary strong{display:block;font-size:1.5rem}.summary span{font:12px var(--mono);color:var(--muted)}
+    .section{padding:64px 0;border-bottom:1px solid var(--rule)}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:baseline;margin-bottom:28px}.section-head h2{font-size:clamp(1.8rem,4vw,3.1rem);line-height:1;letter-spacing:-.03em}.section-head p{max-width:40ch;color:var(--muted)}
+    .preview{border:1px solid var(--onyx);overflow:hidden}.demo{padding:clamp(28px,5vw,64px)}.demo.dark{background:var(--onyx);color:var(--bone)}.demo h3{font-size:clamp(2rem,5vw,4.4rem);line-height:1;letter-spacing:-.04em;max-width:16ch}.demo p{max-width:60ch}.split{display:grid;grid-template-columns:1fr 1fr}.split>div{padding:clamp(28px,5vw,64px)}.split .panel{min-height:280px;background:radial-gradient(120% 80% at 0 0,rgba(234,91,46,.35),transparent 60%),linear-gradient(180deg,rgba(234,91,46,.08),var(--bone));display:flex;align-items:end}.grid12{display:grid;grid-template-columns:14rem 1fr;gap:40px;padding:34px}.side a{display:flex;gap:10px;text-decoration:none;padding:7px 0;font-size:.95rem}.side a:hover{color:var(--ember);transform:translateX(4px)}.side .num{font:11px var(--mono);color:var(--muted)}
+    .workbench{display:grid;grid-template-columns:1fr 1.25fr;gap:42px;align-items:start}.workbench h3{font-size:clamp(2rem,4vw,3.4rem)}pre{margin:0;overflow:auto;background:var(--onyx);color:var(--bone);padding:22px;font:13px/1.65 var(--mono);white-space:pre-wrap}.rows{display:grid;gap:44px}.row{display:grid;grid-template-columns:1fr 4fr;gap:32px;align-items:baseline}.row:nth-child(even){grid-template-columns:4fr 1fr}.row:nth-child(even) .mark{order:2;text-align:right}.mark{font-size:clamp(4rem,8vw,7rem);line-height:.8;color:var(--muted)}.row h3{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.05;letter-spacing:-.03em}.row p{margin-top:12px;color:var(--muted);max-width:60ch}
+    .quote{padding:clamp(32px,7vw,96px);background:var(--onyx);color:var(--bone)}blockquote{margin:30px 0 54px;max-width:28ch;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.06;letter-spacing:-.03em}.credit{border-top:1px solid rgba(245,241,235,.25);padding-top:16px;display:flex;gap:16px;flex-wrap:wrap;color:rgba(245,241,235,.7);font:12px var(--mono)}.credit b{color:var(--bone)}.qa{display:grid;grid-template-columns:1fr 2fr;gap:28px;padding:24px 0;border-top:1px solid var(--rule)}.qa h3{font-size:1.5rem;line-height:1.1}.qa p{color:var(--muted);max-width:60ch}.cta{padding:clamp(36px,7vw,96px);text-align:center}.cta h2{font-size:clamp(2rem,5vw,4rem);line-height:1.05;letter-spacing:-.04em;max-width:18ch;margin:0 auto}.button{display:inline-flex;margin-top:36px;background:var(--bone);color:var(--onyx);padding:15px 24px;text-decoration:none;font:13px var(--mono);position:relative;overflow:hidden}.button:before{content:"";position:absolute;inset:0;background:var(--ember);transform:scaleY(0);transform-origin:bottom;transition:transform .3s ease}.button:hover:before,.button:focus:before{transform:scaleY(1)}.button span{position:relative}.footer{padding:74px 0}.footer h2{font-size:clamp(2rem,5vw,4rem);line-height:1.04;letter-spacing:-.04em;max-width:20ch}.footer-line{border-top:1px solid var(--rule);margin-top:44px;padding-top:16px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font:12px var(--mono)}
+    details{margin-top:18px;border-top:1px solid var(--rule)}summary{cursor:pointer;padding:14px 0;font:12px var(--mono);color:var(--ember)}summary:focus{outline:2px solid var(--ember);outline-offset:3px}.code{background:#171717;color:#f5f1eb;padding:20px;overflow:auto;font:12px/1.55 var(--mono);white-space:pre-wrap}.prompt{background:#fff;border:1px solid var(--rule);padding:16px;margin-top:14px;font-size:.95rem}.prompt b{font:11px var(--mono);color:var(--ember);display:block;margin-bottom:7px}
+    @media(max-width:760px){header{align-items:flex-start;flex-direction:column}.summary,.split,.workbench,.grid12,.row,.row:nth-child(even),.qa{grid-template-columns:1fr}.grid12{padding:24px}.row:nth-child(even) .mark{order:initial;text-align:left}.mark{font-size:4.5rem}.section{padding:48px 0}.intro{padding-top:54px}.demo{padding:28px}.footer-line{display:block}.footer-line>*{display:block;margin-bottom:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button:before{transition:none}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header><a class="brand" href="/">ARUP<span>TECHNOLOGIES</span><i>.</i></a><nav aria-label="Component index"><a href="#hero">01 Hero</a><a href="#structure">02 Structure</a><a href="#proof">03 Proof</a><a href="#conversion">04 Conversion</a></nav></header>
+    <main>
+      <section class="intro"><p class="meta">COMPONENT LIBRARY / PREMIUM SHORTLIST / 02 NOV 2026</p><h1>Premium patterns that <em>earn</em> the page.</h1><p class="intro-copy">A filtered study of the available reference component library for Arup Technologies. These are editorial, portfolio, proof, and conversion patterns with copyable source and a direct adaptation prompt. SaaS dashboards, blue/purple gradients, glass shells, logo strips, fake metrics, and icon tile stacks were rejected.</p><div class="summary"><div><strong>68</strong><span>canonical archetypes scanned</span></div><div><strong>9</strong><span>patterns kept for Arup</span></div><div><strong>1</strong><span>existing Aura preview rejected</span></div></div></section>
+
+      <section class="section" id="hero"><div class="section-head"><h2>01 / Hero + navigation</h2><p>Use type, marginalia, and a CSS atmosphere to make the first view feel authored.</p></div>
+        <div class="preview"><div class="demo"><p class="meta">ISSUE Nº07 / ARUP CAPABILITY SYSTEM</p><h3 style="margin-top:28px">Your entire digital stack, <em>one team.</em></h3><p style="margin-top:24px;color:var(--muted)">Marquee Hero: one thought, given air. The type is the design; the Ember phrase is the only accent.</p></div><div class="grid12"><aside class="side"><strong style="font-size:1.35rem">ARUP<span style="color:var(--ember)">.</span></strong><nav style="display:block;margin-top:18px"><a href="#hero"><span class="num">01</span> Work</a><a href="#structure"><span class="num">02</span> Services</a><a href="#proof"><span class="num">03</span> Proof</a><a href="#conversion"><span class="num">04</span> Contact</a></nav></aside><div><p class="meta">MARGINAL NAV / N7</p><p style="font-size:2rem;line-height:1.05;margin-top:12px;max-width:18ch">The navigation stays quiet until you need it.</p></div></div></div>
+        <details><summary>Exact source: HeroMarquee + NavMarginal (JSX from reference library)</summary><div class="code">export function HeroMarquee() {
+  return (
+    &lt;section className="border rule bg-[var(--color-bg)] px-8 py-20 sm:px-14 sm:py-28"&gt;
+      &lt;div className="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-12"&gt;
+        &lt;p className="font-mono text-meta lg:col-span-2"&gt;Issue Nº07 - Marquee&lt;/p&gt;
+        &lt;div className="lg:col-span-10"&gt;
+          &lt;h1 className="font-display max-w-[18ch] text-balance text-5xl leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl"&gt;A type specimen that &lt;em className="italic"&gt;earns&lt;/em&gt; its viewport.&lt;/h1&gt;
+          &lt;p className="text-meta mt-10 max-w-[42ch] normal-case tracking-normal text-[var(--color-fg-muted)]"&gt;One sentence. One thought. The line a designer reads before they decide whether to stay.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}</div></details>
+        <div class="prompt"><b>ARUP ADAPTATION PROMPT</b>Adapt the Marquee Hero and Marginal Nav to Arup’s existing Next.js site. Use Satoshi, Bone #F5F1EB, Onyx #0A0A0A, and Ember #EA5B2E. Keep the headline under 18ch, preserve the mono index and visible focus rings, use real route links, and respect reduced motion. Do not add imagery, gradients, pills, or fake proof.</div>
+      </section>
+
+      <section class="section" id="structure"><div class="section-head"><h2>02 / Structure + capability</h2><p>Alternation and a working demo create rhythm without cards or invented product chrome.</p></div>
+        <div class="preview"><div class="split"><div><p class="meta">SPLIT SCREEN / PURE CSS PANEL</p><h3 style="margin-top:26px">One half is what, <em>the other is feel.</em></h3><p style="margin-top:22px;color:var(--muted)">The panel can hold a capability study, route signal, or a restrained Ember atmosphere.</p></div><div class="panel"><p class="meta">ARUP CAPABILITY STUDY / NO STOCK IMAGE</p></div></div><div class="demo"><div class="workbench"><div><p class="meta">WORKBENCH / COPY + DEMO</p><h3 style="margin-top:14px">Show the workflow. Then explain it.</h3><p style="margin-top:18px;color:var(--muted)">Use for AI workflow automation, SEO audits, Shopify operations, or a small real artifact.</p></div><pre>&gt; map_workflow("lead to WhatsApp")
+
+  input  inquiry form
+  route  qualification
+  action WhatsApp reply
+  next   founder diagnostic</pre></div></div></div>
+        <details><summary>Exact source: HeroSplitScreen + FeaturesWorkbench</summary><div class="code">export function HeroSplitScreen() {
+  return (
+    &lt;section className="border rule overflow-hidden"&gt;
+      &lt;div className="grid grid-cols-1 lg:grid-cols-2"&gt;
+        &lt;div className="bg-[var(--color-bg)] px-8 py-20 sm:px-14 sm:py-24"&gt;
+          &lt;p className="text-meta"&gt;Volume Two&lt;/p&gt;
+          &lt;h1 className="font-display mt-10 max-w-[15ch] text-balance leading-[1] tracking-tight" style={{fontSize:"clamp(2.5rem, 5.5vw, 4.5rem)"}}&gt;One half is what, &lt;em className="italic"&gt;the other is feel&lt;/em&gt;.&lt;/h1&gt;
+        &lt;/div&gt;
+        &lt;div className="relative min-h-[24rem]" style={{background:`radial-gradient(120% 80% at 0% 0%, color-mix(in oklab, var(--color-accent) 30%, var(--color-bg)), transparent 60%), linear-gradient(180deg, color-mix(in oklab, var(--color-accent) 8%, var(--color-bg)), var(--color-bg))`}} /&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}</div></details>
+        <div class="prompt"><b>ARUP ADAPTATION PROMPT</b>Turn the Split-screen Hero into a Bone/Onyx Arup capability opener. Keep the right panel pure CSS or replace it only with an approved capability-study asset. Add a Workbench section that shows a real workflow transcript, not faux browser chrome. No gradients on text, no rounded SaaS cards, no invented numbers.</div>
+        <div class="preview" style="margin-top:28px"><div class="demo"><div class="rows"><div class="row"><div class="mark">A</div><div><p class="meta">SECTION A</p><h3>Search the way a founder thinks.</h3><p>Type a goal, not a service label. The page should route the visitor toward the right capability without making them decode an agency menu.</p></div></div><div class="row"><div class="mark">B</div><div><p class="meta">SECTION B</p><h3>Show the work behind the promise.</h3><p>Use authentic project evidence and label capability studies honestly. The alternation supplies variety without a six-card grid.</p></div></div><div class="row"><div class="mark">C</div><div><p class="meta">SECTION C</p><h3>Make the next action obvious.</h3><p>End the sequence with a WhatsApp-first route or project inquiry. Keep the interaction direct.</p></div></div></div></div></div>
+      </section>
+
+      <section class="section" id="proof"><div class="section-head"><h2>03 / Proof + answers</h2><p>Use a single real voice and open answers. Never invent a testimonial or metric.</p></div><div class="preview"><div class="quote"><p class="meta" style="color:rgba(245,241,235,.7)">ON THE RECORD</p><blockquote>“Replace this with an approved client quote. Keep it short and let the surrounding black do the heavy work.”</blockquote><div class="credit"><b>[Name]</b><span>·</span><span>[Role]</span><span>·</span><span>[Date]</span><span>·</span><span>[Source]</span></div></div><div class="demo"><p class="meta">FAQ / OPEN TWO-COLUMN</p><h3 style="margin-top:14px;max-width:24ch">The answers worth putting on the page.</h3><div style="margin-top:28px"><div class="qa"><h3>What does Arup actually own?</h3><p>State the precise role: strategy, design, build, SEO, marketing, Shopify operations, or workflow automation.</p></div><div class="qa"><h3>What happens after WhatsApp?</h3><p>Explain the founder diagnostic and the next step in plain language. Keep the conversion human.</p></div><div class="qa"><h3>Where is the proof from?</h3><p>Name the project or label the visual as an Arup capability study. Do not imply client work when it is not.</p></div></div></div></div><details><summary>Exact source: TestimonialCinematic + FaqTwoColumn</summary><div class="code">export function TestimonialCinematic() {
+  return (
+    &lt;section className="relative overflow-hidden border rule bg-[var(--color-ink)] text-[var(--color-paper)] px-8 py-24 sm:px-14 sm:py-28"&gt;
+      &lt;figure className="mx-auto max-w-4xl"&gt;
+        &lt;p className="font-mono text-xs tracking-normal text-[var(--color-paper)]/60"&gt;On the record&lt;/p&gt;
+        &lt;blockquote className="font-display mt-10 leading-[1.1] text-balance" style={{fontSize:"clamp(1.75rem, 4vw, 3rem)"}}&gt;[Replace this with the quote you want to feature.]&lt;/blockquote&gt;
+        &lt;figcaption className="mt-16 flex flex-wrap items-baseline gap-x-6 border-t border-[var(--color-paper)]/20 pt-6 font-mono text-xs"&gt;[Name] · [Role] · [Date] · [Source]&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/section&gt;
+  );
+}</div></details><div class="prompt"><b>ARUP ADAPTATION PROMPT</b>Use the Cinematic testimonial only after an approved quote exists. Keep the credit row for name, role, date, and source. Use the open two-column FAQ for real objections about scope, process, proof, and timelines. Never fill placeholders with invented testimonials, client counts, or performance claims.</div></div></section>
+
+      <section class="section" id="conversion"><div class="section-head"><h2>04 / Conversion + close</h2><p>Make the final ask feel like a confident handoff, not a pricing or SaaS upsell.</p></div><div class="preview"><div class="demo dark cta"><p class="meta" style="color:rgba(245,241,235,.7)">FREE, NO ACCOUNT</p><h2 style="margin-top:20px">A sharper digital stack, <em>one conversation.</em></h2><a class="button" href="https://wa.me/919810620086"><span>Start on WhatsApp →</span></a></div><footer class="footer"><h2>Good digital work should make the next move feel <em>obvious.</em></h2><div class="footer-line"><span>ARUP TECHNOLOGIES · SONIPAT / DELHI NCR</span><a href="/contact/">Project inquiry ↗</a></div></footer></div><details><summary>Exact source: CtaInverted + FooterStatement</summary><div class="code">export function CtaInverted() {
+  return (
+    &lt;section className="border-y rule bg-[var(--color-ink)] text-[var(--color-paper)] px-8 py-24 sm:px-14 sm:py-28"&gt;
+      &lt;div className="mx-auto max-w-4xl text-center"&gt;
+        &lt;p className="font-mono text-xs"&gt;Free, no account&lt;/p&gt;
+        &lt;p className="font-display mt-6 text-balance" style={{fontSize:"clamp(2rem, 5vw, 4rem)"}}&gt;A reference layer for the work, &lt;em className="italic"&gt;not the workflow&lt;/em&gt;.&lt;/p&gt;
+        &lt;a href="#" className="group/btn relative mt-12 inline-flex h-14 items-center gap-3 bg-[var(--color-paper)] px-8 font-mono text-sm text-[var(--color-ink)]"&gt;Open the archive →&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}</div></details><div class="prompt"><b>ARUP ADAPTATION PROMPT</b>Use the Inverted CTA once, at the end of a page. Change “Open the archive” to the approved WhatsApp CTA and keep the Bone button/Onyx ground contrast. Pair it with the Statement footer; omit a four-column sitemap and any unapproved social or trust-logo strip.</div></div></section>
+    </main>
+  </div>
+</body>
+</html>

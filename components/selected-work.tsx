@@ -91,7 +91,7 @@ export function SelectedWork() {
         >
           <h2
             id="selected-work-title"
-            className="max-w-[11ch] text-balance text-[clamp(3rem,6.2vw,5.8rem)] font-black leading-[0.88] tracking-[-0.04em]"
+            className="max-w-[11ch] text-balance text-[clamp(2.75rem,5.4vw,5.2rem)] font-black leading-[0.88] tracking-[-0.04em]"
           >
             Work that moved something real.
           </h2>
@@ -360,3 +360,4 @@ function ActiveProject({
     </div>
   );
 }
+
