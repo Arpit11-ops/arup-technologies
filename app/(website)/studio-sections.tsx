@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight, MessageCircle, Plus } from "lucide-react";
 import { CONTACT_EMAIL, WHATSAPP_HREF } from "@/lib/utils";
 import { MARKETPLACE_LISTINGS, MARKETPLACES } from "@/lib/services";
+import { faqPageData } from "@/lib/site-metadata";
+import { StructuredData } from "@/components/structured-data";
 import { StudioCareVisual, StudioSearchChart } from "./studio-care-visuals";
 import { studioBriefHref, studioCallHref, studioHref, studioInquiryLinks, studioProjectHref, studioServiceHref, type StudioInquiryService } from "./studio-links";
 import studio from "./studio.module.css";
@@ -155,6 +157,7 @@ export function StudioAfterLaunch() {
 export function StudioFaq() {
   return (
     <section aria-labelledby="faq-title" className={`${styles.section} ${styles.faq}`}>
+      <StructuredData data={faqPageData(faqs)} />
       <div className={styles.faqIntro}>
         <p className={studio.kicker}><span /> Before we start</p>
         <h2 id="faq-title" className={styles.heading}>Common questions.</h2>

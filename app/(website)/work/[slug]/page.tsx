@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BEOSAM_AJIO_URL, WORK_PROJECTS } from "@/lib/work";
 import { breadcrumbData, siteMetadata } from "@/lib/site-metadata";
+import { SITE_URL } from "@/lib/utils";
 import { StructuredData } from "@/components/structured-data";
 import { StudioDetailMedia, StudioDetails, StudioInnerHero } from "../../studio-inner";
 import { StudioContact } from "../../studio-sections";
@@ -28,6 +29,22 @@ export default async function StudioProjectPage({ params }: Props) {
   return (
     <>
       <StructuredData data={breadcrumbData([{ name: "Work", path: "/work/" }, { name: project.name, path: studioProjectHref(slug) }])} />
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          "@id": `${SITE_URL}${studioProjectHref(slug)}#project`,
+          name: project.name,
+          description: project.summary,
+          abstract: project.role,
+          genre: project.category,
+          keywords: project.services.join(", "),
+          url: `${SITE_URL}${studioProjectHref(slug)}`,
+          image: project.media.map(({ src }) => `${SITE_URL}${src}`),
+          creator: { "@id": `${SITE_URL}/#organization` },
+          ...(project.liveHref && { sameAs: project.liveHref }),
+        }}
+      />
       <StudioInnerHero label={project.category} title={project.name} description={project.summary}>
         <Link href={studioHref("work")}>Back to work</Link>
         {project.liveHref && <a href={project.liveHref} target="_blank" rel="noopener noreferrer">View live project ↗</a>}

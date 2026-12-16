@@ -6,7 +6,7 @@ import { BUYER_GUIDES, buyerGuideHref } from "@/lib/buyer-guides";
 import { HOSTING_PATH } from "@/lib/hosting";
 import { getServiceDetail } from "@/lib/service-details";
 import { SERVICES } from "@/lib/services";
-import { breadcrumbData, siteMetadata } from "@/lib/site-metadata";
+import { breadcrumbData, faqPageData, siteMetadata } from "@/lib/site-metadata";
 import { SITE_URL } from "@/lib/utils";
 import { StructuredData } from "@/components/structured-data";
 import { StudioCallActions, StudioDetailMedia, StudioDetails } from "../../studio-inner";
@@ -38,6 +38,7 @@ export default async function StudioServicePage({ params }: Props) {
     <div className={styles.page}>
       <StructuredData data={breadcrumbData([{ name: "Services", path: "/services/" }, { name: service.name, path }])} />
       <StructuredData data={{ "@context": "https://schema.org", "@type": "Service", name: detail.h1, description: detail.searchDescription, url: `${SITE_URL}${path}`, provider: { "@id": `${SITE_URL}/#organization` }, areaServed: slug === "marketplace-listings" ? "India" : "Worldwide" }} />
+      {detail.faqs.length > 0 && <StructuredData data={faqPageData(detail.faqs)} />}
       <header className={`${styles.container} ${styles.hero}`}>
         <Link className={styles.back} href={studioHref("services")}><ArrowLeft size={16} aria-hidden="true" /> All services</Link>
         <p className={styles.label}>Arup services</p>

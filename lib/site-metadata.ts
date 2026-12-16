@@ -31,6 +31,19 @@ export function siteMetadata({ path, title, description, image }: PageMetadata):
   };
 }
 
+/** FAQPage markup for questions rendered visibly on the same page. */
+export function faqPageData(faqs: readonly { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}
+
 export function breadcrumbData(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
