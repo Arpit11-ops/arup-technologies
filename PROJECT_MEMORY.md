@@ -22,10 +22,17 @@ in sync whenever the current state changes.
   `december-site-and-seo` (pushed). `origin/main` has one extra commit
   (`030cff1`, contact.php via local Postfix) that the branch does not
   touch. Deployment archives are now git-ignored.
-- Open: founder Person markup waits on re-enabling the hidden founder
-  section (`showStudioFounder`); Organization `sameAs` needs real profile
-  URLs. A 35 MB `export.tar.gz` sits publicly downloadable in
-  `public_html`; review and remove it.
+- Second release the same day added Organization `sameAs` for Instagram
+  `@aruptechnologies`, Threads `@aruptechnologies` and X `@ArupTechnologie`
+  (X caps handles at 15 characters). Each was confirmed by its bio
+  matching the site. Backup:
+  `/root/backups/public_html-before-arup-sameas-20261216.epmfdR.tar.gz`.
+- The public `export.tar.gz` (31 October site export including `api/`
+  source, no credentials) was moved out of `public_html` to
+  `/root/backups/public-export-removed-20261216.tar.gz`; it now returns 404.
+- Open: the Facebook page could not be found at `/aruptechnologies`; add
+  its real URL to `sameAs`. Founder Person markup waits on re-enabling
+  the hidden founder section (`showStudioFounder`).
 
 ## December 12 worldwide positioning release
 
