@@ -112,6 +112,11 @@ export default function RootLayout({
                 description:
                   "Independent digital studio working remotely with businesses worldwide on websites, marketing, SEO, software, apps, and workflow automation.",
                 areaServed: "Worldwide",
+                sameAs: [
+                  "https://www.instagram.com/aruptechnologies/",
+                  "https://www.threads.com/@aruptechnologies",
+                  "https://x.com/ArupTechnologie",
+                ],
                 serviceType: [
                   "Website and Shopify development",
                   "E-commerce marketplace listings",
