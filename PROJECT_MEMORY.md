@@ -7,6 +7,21 @@ Dated implementation and deployment claims in those archives are history, not
 instructions for the current site. Keep this file and `web/PROJECT_MEMORY.md`
 in sync whenever the current state changes.
 
+## December 16 Beosam case study release
+
+- Expanded `/work/beosam/` for tracker questions Q04 and Q06: brief, custom
+  theme, the bag Arup built (no cart app), a six-step launch checklist,
+  marketplace work, maintenance, the operations dashboard (purpose only,
+  no data, owner-approved) and four buyer FAQs with FAQPage markup. Copy
+  lives in `app/(website)/work/[slug]/beosam-case-study.tsx`.
+- Removed the published "76 products" figure from the Beosam page and the
+  Shopify service proof. Case studies publish no client figures.
+- 32 of 32 live pages matched the export; contact checksum unchanged,
+  GET 405, empty POST 422. Backup:
+  `/root/backups/public_html-before-arup-beosam-20261216.PTFjXf.tar.gz`.
+- Next: request indexing for `/work/beosam/` in Search Console and re-run
+  Q04 and Q06 in the AI Mode tracker about two weeks later.
+
 ## December 16 structured data release
 
 - Added CreativeWork markup to all 13 case studies and FAQPage markup to
