@@ -64,9 +64,9 @@ in sync whenever the current state changes.
 - The public `export.tar.gz` (31 October site export including `api/`
   source, no credentials) was moved out of `public_html` to
   `/root/backups/public-export-removed-20261216.tar.gz`; it now returns 404.
-- Open: the Facebook page could not be found at `/aruptechnologies`; add
-  its real URL to `sameAs`. Founder Person markup waits on re-enabling
-  the hidden founder section (`showStudioFounder`).
+- Facebook (`profile.php?id=61591892232915`, owner-supplied) added to
+  `sameAs` later on 16 Dec. Open: founder Person markup waits on
+  re-enabling the hidden founder section (`showStudioFounder`).
 
 ## December 12 worldwide positioning release
 

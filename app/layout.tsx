@@ -116,6 +116,7 @@ export default function RootLayout({
                   "https://www.instagram.com/aruptechnologies/",
                   "https://www.threads.com/@aruptechnologies",
                   "https://x.com/ArupTechnologie",
+                  "https://www.facebook.com/profile.php?id=61591892232915",
                 ],
                 serviceType: [
                   "Website and Shopify development",
