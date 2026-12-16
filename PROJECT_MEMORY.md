@@ -19,9 +19,9 @@ in sync whenever the current state changes.
   empty POST 422. Backup:
   `/root/backups/public_html-before-arup-schema-20261216.ryqe9o.tar.gz`.
 - Git: the site was first committed since September on branch
-  `december-site-and-seo` (pushed). `origin/main` has one extra commit
-  (`030cff1`, contact.php via local Postfix) that the branch does not
-  touch. Deployment archives are now git-ignored.
+  `december-site-and-seo`, then merged into `main` (`0779e90`) together
+  with `030cff1` (contact.php via local Postfix, matching the live VPS).
+  `main` is the source of truth again. Deployment archives are git-ignored.
 - Second release the same day added Organization `sameAs` for Instagram
   `@aruptechnologies`, Threads `@aruptechnologies` and X `@ArupTechnologie`
   (X caps handles at 15 characters). Each was confirmed by its bio
