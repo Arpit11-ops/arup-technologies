@@ -56,7 +56,7 @@ Indexing was also requested on 16 Dec for `/work/content-studio/` and `/work/beo
 1. **Wait, don't re-request.** Re-check the five queued pages around 23 December. Requesting again does not move them up the queue.
 2. **Earn external links.** In order of effort:
    - Add the website link to the Instagram, Threads and X profiles, and the Facebook page.
-   - Ask Beosam and Brahhm for a credit link ("Website by Arup Technologies") in their site footers or About pages.
+   - Beosam: done 16 Dec, a small "Site by Arup Technologies" link in the beosam.com footer on every page (client-approved). Brahhm: still to ask.
    - Create a Google Business Profile if eligible, and check Shopify Partner Directory eligibility.
 3. **Strengthen internal links to the two unindexed services.** Done 16 Dec: descriptive links beside Selected work on the homepage, and an In practice section on How we work linking both services and their case studies.
 4. **Leave the "failed" validations alone.** The redirect and asset groups are correct as they are.
