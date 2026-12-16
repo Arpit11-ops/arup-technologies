@@ -1,11 +1,31 @@
 # Arup Technologies Project Memory
 
-Last verified against the public domain: 2026-12-12 (Asia/Calcutta).
+Last verified against the public domain: 2026-12-16 (Asia/Calcutta).
 This is the current handoff. Earlier handoffs are retained in
 `PROJECT_MEMORY_ARCHIVE_2026-10-15.md` at the workspace root and in `web/`.
 Dated implementation and deployment claims in those archives are history, not
 instructions for the current site. Keep this file and `web/PROJECT_MEMORY.md`
 in sync whenever the current state changes.
+
+## December 16 structured data release
+
+- Added CreativeWork markup to all 13 case studies and FAQPage markup to
+  the seven service pages and the shared FAQ on Home, Services and
+  Contact. Before release, visible text on every page and all CSS module
+  rules matched the live site; only the JSON-LD changed.
+- 32 of 32 live HTML pages matched the export byte for byte. Four local
+  component-library preview pages were deliberately left unpublished.
+  The contact endpoint checksum was unchanged; GET returned 405 and an
+  empty POST 422. Backup:
+  `/root/backups/public_html-before-arup-schema-20261216.ryqe9o.tar.gz`.
+- Git: the site was first committed since September on branch
+  `december-site-and-seo` (pushed). `origin/main` has one extra commit
+  (`030cff1`, contact.php via local Postfix) that the branch does not
+  touch. Deployment archives are now git-ignored.
+- Open: founder Person markup waits on re-enabling the hidden founder
+  section (`showStudioFounder`); Organization `sameAs` needs real profile
+  URLs. A 35 MB `export.tar.gz` sits publicly downloadable in
+  `public_html`; review and remove it.
 
 ## December 12 worldwide positioning release
 
