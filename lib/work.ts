@@ -154,8 +154,8 @@ export const WORK_PROJECTS: WorkProject[] = [
     category: "Shopify & marketplace listings",
     summary:
       "Shopify storefront development, product catalogue work and marketplace listings for a clothing brand.",
-    role: "Shopify theme design, development, commerce operations and marketplace listings.",
-    services: ["Shopify development", "Catalogue management", "Marketplace listings"],
+    role: "Brand direction, Shopify theme design and development, catalogue and size-chart data, marketplace listings, operations software and ongoing maintenance.",
+    services: ["Shopify development", "Catalogue management", "Marketplace listings", "Store maintenance"],
     group: "Commerce operations",
     media: [BEOSAM_STOREFRONT, { ...BEOSAM_MOBILE_STOREFRONT, fit: "contain" }],
     liveHref: "https://beosam.com/",

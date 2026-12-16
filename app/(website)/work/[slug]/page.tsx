@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BEOSAM_AJIO_URL, WORK_PROJECTS } from "@/lib/work";
-import { breadcrumbData, siteMetadata } from "@/lib/site-metadata";
+import { WORK_PROJECTS } from "@/lib/work";
+import { breadcrumbData, faqPageData, siteMetadata } from "@/lib/site-metadata";
 import { SITE_URL } from "@/lib/utils";
 import { StructuredData } from "@/components/structured-data";
 import { StudioDetailMedia, StudioDetails, StudioInnerHero } from "../../studio-inner";
 import { StudioContact } from "../../studio-sections";
 import { studioHref, studioProjectHref, studioServiceHref } from "../../studio-links";
 import styles from "../../studio-inner.module.css";
+import { BEOSAM_DESCRIPTION, BEOSAM_FAQS, BEOSAM_INTRO, BEOSAM_TITLE, BeosamCaseStudy } from "./beosam-case-study";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -17,7 +18,9 @@ export const generateStaticParams = () => WORK_PROJECTS.map(({ slug }) => ({ slu
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = WORK_PROJECTS.find((item) => item.slug === slug);
-  return project ? siteMetadata({ path: studioProjectHref(slug), title: slug === "beosam" ? "Beosam Shopify & Marketplace Case Study | Arup Technologies" : `${project.name} | Arup Technologies`, description: project.summary, image: project.media[0] }) : {};
+  if (!project) return {};
+  const isBeosam = slug === "beosam";
+  return siteMetadata({ path: studioProjectHref(slug), title: isBeosam ? BEOSAM_TITLE : `${project.name} | Arup Technologies`, description: isBeosam ? BEOSAM_DESCRIPTION : project.summary, image: project.media[0] });
 }
 
 export default async function StudioProjectPage({ params }: Props) {
@@ -25,6 +28,8 @@ export default async function StudioProjectPage({ params }: Props) {
   const project = WORK_PROJECTS.find((item) => item.slug === slug);
   if (!project) notFound();
   const [cover, ...more] = project.media;
+  const isBeosam = slug === "beosam";
+  const description = isBeosam ? BEOSAM_INTRO : project.summary;
 
   return (
     <>
@@ -35,7 +40,7 @@ export default async function StudioProjectPage({ params }: Props) {
           "@type": "CreativeWork",
           "@id": `${SITE_URL}${studioProjectHref(slug)}#project`,
           name: project.name,
-          description: project.summary,
+          description,
           abstract: project.role,
           genre: project.category,
           keywords: project.services.join(", "),
@@ -45,7 +50,8 @@ export default async function StudioProjectPage({ params }: Props) {
           ...(project.liveHref && { sameAs: project.liveHref }),
         }}
       />
-      <StudioInnerHero label={project.category} title={project.name} description={project.summary}>
+      {isBeosam && <StructuredData data={faqPageData(BEOSAM_FAQS)} />}
+      <StudioInnerHero label={project.category} title={project.name} description={description}>
         <Link href={studioHref("work")}>Back to work</Link>
         {project.liveHref && <a href={project.liveHref} target="_blank" rel="noopener noreferrer">View live project ↗</a>}
       </StudioInnerHero>
@@ -54,20 +60,7 @@ export default async function StudioProjectPage({ params }: Props) {
         <p>{project.role}</p>
         <ul>{project.services.map((service) => <li key={service}>{service}</li>)}</ul>
       </StudioDetails>
-      {slug === "beosam" && (
-        <>
-          <StudioDetails label="Delivery" title="A custom Shopify storefront.">
-            <p>Arup shaped the five shopping collections, built the theme across product, collection and search pages, and added filters, quick add and size charts.</p>
-            <p>Before launch, we audited 76 products and tested the storefront on mobile and desktop with the existing Shiprocket and Fastrr checkout integrations.</p>
-            <Link href={studioServiceHref("websites")}>Explore Shopify development</Link>
-          </StudioDetails>
-          <StudioDetails id="marketplace-listings" label="Commerce operations" title="From Shopify to marketplace listings.">
-            <p>Arup worked on the storefront and product catalogue, including SKU and colour checks and marketplace listing submissions.</p>
-            <a href={BEOSAM_AJIO_URL} target="_blank" rel="noopener noreferrer">View Beosam on AJIO ↗</a>
-            <Link href={studioServiceHref("marketplace-listings")}>Explore marketplace listing services</Link>
-          </StudioDetails>
-        </>
-      )}
+      {isBeosam && <BeosamCaseStudy />}
       {slug === "content-studio" && <StudioDetails label="Further reading" title="Plan a workflow like this.">
         <Link href={studioServiceHref("ai")}>AI workflow automation services</Link>
         <Link href="/ai-workflow-automation/">Guide to choosing what to automate</Link>
