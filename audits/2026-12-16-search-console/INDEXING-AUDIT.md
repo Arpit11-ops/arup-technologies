@@ -53,11 +53,23 @@ Indexing was also requested on 16 Dec for `/work/content-studio/` and `/work/beo
 
 ## Recommendations
 
-1. **Wait, don't re-request.** Re-check the five queued pages around 23 December. Requesting again does not move them up the queue.
+1. **Wait, don't re-request.** Re-check the queued pages around 23 December (11 by the end of 16 December). Requesting again does not move them up the queue.
 2. **Earn external links.** In order of effort:
-   - Add the website link to the Instagram, Threads and X profiles, and the Facebook page.
-   - Beosam: done 16 Dec, a small "Site by Arup Technologies" link in the beosam.com footer on every page (client-approved). Brahhm: still to ask.
+   - Add the website link to the Instagram, Threads and X profiles, and the Facebook page. Instagram, Threads and X have it; confirm Facebook's Website field.
+   - **Client credit links, done 16 Dec.** A small credit after the copyright line, linking to that project's case study:
+
+     | Site | Credit | Links to | How it is set |
+     | --- | --- | --- | --- |
+     | beosam.com | Crafted by Arup Technologies | `/work/beosam/` | Shopify theme `sections/footer.liquid` and builder `sitefooter.py` (client-approved) |
+     | nomorechemfear.com | Designed & developed by Arup Technologies | `/work/nomorechemfear/` | `components/Footer.tsx` in `nomorechemfear-next` |
+     | picl.co.in | Designed & developed by Arup Technologies | `/work/picl/` | `src/components/Footer.tsx` in `orchids-perfect-innovative-it-solutions-main` |
+     | gtdrivepro.com | Designed & developed by Arup Technologies | `/work/gt-drive/` | `components/Footer.tsx` in `gt-drive-website` |
+     | akashtech.in.net | Designed & developed by Arup Technologies | `/work/akash-tech/` | `akash-tech-site/src/components/Footer.tsx` in `akash-tech` |
+     | sonipatnews.in | Designed & developed by Arup Technologies | `/work/sonipat-news/` | must-use plugin `wp-content/mu-plugins/arup-credit.php` |
+
+     Keep these when editing those sites. Still to ask: Brahhm. Kristell's footer credits AR Solutions and JKuber's credits Nexa Web Solutions; both are undecided.
    - Create a Google Business Profile if eligible, and check Shopify Partner Directory eligibility.
+   - List Arup on Clutch, GoodFirms and DesignRush, and create a LinkedIn company page.
 3. **Strengthen internal links to the two unindexed services.** Done 16 Dec: descriptive links beside Selected work on the homepage, and an In practice section on How we work linking both services and their case studies.
 4. **Leave the "failed" validations alone.** The redirect and asset groups are correct as they are.
 5. **Stop deploying unchanged files.** Deploys now use `rsync --checksum` (from 16 Dec), so unchanged files keep their date. In practice this saves little: each Next.js build gives every page a new build ID and new script file names, so almost every file changes on any release. Treat `Last-Modified` as release-level, not page-level.

@@ -7,6 +7,37 @@ Dated implementation and deployment claims in those archives are history, not
 instructions for the current site. Keep this file and `web/PROJECT_MEMORY.md`
 in sync whenever the current state changes.
 
+## December 16 client credit links and three new case studies
+
+- New case studies: `/work/gt-drive/`, `/work/akash-tech/` and
+  `/work/sonipat-news/` (Websites group, not featured). Screenshots are real
+  captures of the live sites, desktop and phone, with ads hidden and the browser
+  scrollbar cropped. The Work archive now has 17 projects; the sitemap 34 URLs.
+- Six client sites carry a small footer credit after the copyright line,
+  linking to their own case study: Beosam "Crafted by Arup Technologies";
+  NoMoreChemFear, PICL, GT Drive, Akash Technologies and Sonipat News
+  "Designed & developed by Arup Technologies". Full table, with where each is
+  set, in `audits/2026-12-16-search-console/INDEXING-AUDIT.md`. Keep them when
+  editing those sites.
+- The four Next.js client sites are static exports served from
+  `/home/<user>/public_html` on the VPS (users `gtdrivepro`, `nomorechemfear`,
+  `picl`, `akashtech`). Their GitHub repos (`gt-drive-website`,
+  `nomorechemfear-next`, `orchids-perfect-innovative-it-solutions-main`,
+  `akash-tech`) were verified to rebuild the live pages exactly before any edit,
+  and now hold the credit on their default branches. GT Drive's favicon tags,
+  previously hand-added on the server, are now in its source.
+- Deploys to those sites copy the new build over the webroot without deleting
+  (GT Drive keeps its PHP contact handler), after a `/root/backups/<domain>-
+  before-arup-credit-*` backup, and only when every built page matches the live
+  page's visible text apart from the intended change.
+- Sonipat News (WordPress) gets its credit from the must-use plugin
+  `wp-content/mu-plugins/arup-credit.php`, so theme updates cannot remove it.
+- Indexing requested on 16 Dec for 11 pages; re-check about 23 Dec.
+- Not yet credited: Brahhm (to ask), Kristell (credits AR Solutions) and
+  JKuber (credits Nexa Web Solutions). Aalokik, Urban Saints and Surender Law
+  Firm show a suspended page at their old host; the portfolio does not link
+  to them.
+
 ## December 16 Content Studio and Editing Studio release
 
 - `/work/content-studio/` now walks through one post: live product facts,

@@ -19,6 +19,11 @@
 - [Beosam Shopify redesign and marketplace listings](https://www.aruptechnologies.com/work/beosam/): custom theme, a cart with no app, and a launch checklist that protected checkout and search visibility
 - [Content Studio](https://www.aruptechnologies.com/work/content-studio/): the AI content workflow Arup runs for Brahhm's organic food brands, with a food-claims check and founder approval before anything is made
 - [Editing Studio](https://www.aruptechnologies.com/work/editing-studio/): Arup's video studio for ads and reels, with motion built in code and checks before every delivery
+- [PICL](https://www.aruptechnologies.com/work/picl/): website for an Indian IT systems integrator, designed and developed by Arup ([live site](https://picl.co.in/))
+- [NoMoreChemFear](https://www.aruptechnologies.com/work/nomorechemfear/): chemistry coaching website, designed and developed by Arup ([live site](https://nomorechemfear.com/))
+- [GT Drive](https://www.aruptechnologies.com/work/gt-drive/): electric scooter brand website with model pages and dealer applications, designed and developed by Arup ([live site](https://gtdrivepro.com/))
+- [Akash Technologies](https://www.aruptechnologies.com/work/akash-tech/): enterprise IT services website, designed and developed by Arup ([live site](https://akashtech.in.net/))
+- [Sonipat News](https://www.aruptechnologies.com/work/sonipat-news/): Hindi local news website on WordPress, designed, developed and hosted by Arup ([live site](https://sonipatnews.in/))
 - [How we work](https://www.aruptechnologies.com/how-we-work/)
 - [About the studio](https://www.aruptechnologies.com/about/)
 
