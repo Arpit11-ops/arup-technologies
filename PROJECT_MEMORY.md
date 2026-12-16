@@ -7,6 +7,25 @@ Dated implementation and deployment claims in those archives are history, not
 instructions for the current site. Keep this file and `web/PROJECT_MEMORY.md`
 in sync whenever the current state changes.
 
+## December 16 Content Studio and Editing Studio release
+
+- `/work/content-studio/` now walks through one post: live product facts,
+  the three-tier FSSAI claims check, one brand's rules at a time, founder
+  approval of on-image text and stills, and a fixed output package. Client
+  named (Brahhm Arpan Organic and its brands); Arup runs it, the founder
+  approves. The early dashboard gets one line only.
+- New `/work/editing-studio/`: Arup's video studio (set up 3 Dec 2026) for
+  BEOSAM, Brahhm and Arup. Cards use frames from Arup's own capability film,
+  not client creative. Text only until the owner supplies approved posters.
+- Corrected live claims: removed "performance signals", "interface design"
+  and the "claims-review queue". The Content Studio images are generated
+  concept artwork and are now labelled that way, including on the AI service.
+- Case studies share `app/(website)/work/[slug]/case-studies.tsx`, which
+  supplies title, intro, FAQs (FAQPage markup) and body per slug.
+- 33 of 33 live pages matched; sitemap 31 URLs; contact checksum unchanged.
+  Backup: `/root/backups/public_html-before-arup-studios-20261216.I7bAhC.tar.gz`.
+- Drafts with sources stay outside the public repo in `plans/`.
+
 ## December 16 Beosam case study release
 
 - Expanded `/work/beosam/` for tracker questions Q04 and Q06: brief, custom

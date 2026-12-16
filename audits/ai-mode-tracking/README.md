@@ -22,8 +22,23 @@ Each question is non-branded and phrased the way a buyer would ask it. **Target 
 | Q10 | Who can automate lead routing and weekly reporting for a small business without replacing the tools we already use? | [AI Services](https://www.aruptechnologies.com/services/ai/) | IN, US, UK |
 | Q11 | Who can build a custom internal tool or dashboard to replace the spreadsheets my small team has outgrown? | [Software](https://www.aruptechnologies.com/services/software/) · [HRMS](https://www.aruptechnologies.com/work/hrms/) | IN, US, UK |
 | Q12 | Who can do a technical SEO audit of my Shopify store before a redesign? | [SEO Services](https://www.aruptechnologies.com/services/seo/) | IN, US, UK |
+| Q13 | How can a food brand use AI to make Instagram content without making health claims that break FSSAI rules? | [Content Studio](https://www.aruptechnologies.com/work/content-studio/) | IN |
+| Q14 | Which agencies make video ads and reels for D2C brands with AI while keeping product shots and on-screen text accurate? | [Editing Studio](https://www.aruptechnologies.com/work/editing-studio/) | IN, US, UK |
+| Q15 | Can one video ad be made for Instagram Reels, feed and Facebook in 9:16, 4:5 and 1:1 without cropping the text? | [Editing Studio](https://www.aruptechnologies.com/work/editing-studio/) | IN, US, UK |
 
-Q04 and Q08 repeat the two checks from 12 December word for word, so the log starts with a baseline for them.
+Q04 and Q08 repeat the two checks from 12 December word for word, so the log starts with a baseline for them. Q13 to Q15 were added on 16 December for the Content Studio and Editing Studio case studies.
+
+## Branded checks
+
+Before the buyer questions can show Arup, Google has to know the pages. Ask these in AI Mode as well. They confirm that Google can connect Arup to each project, and they usually work weeks before a buyer question does.
+
+| ID | Question | Expected source |
+| --- | --- | --- |
+| B01 | What did Arup Technologies build for Beosam? | `/work/beosam/` |
+| B02 | How does Arup Technologies' Content Studio check food claims and get approval? | `/work/content-studio/` |
+| B03 | What is Arup Technologies' Editing Studio and how does it check videos before delivery? | `/work/editing-studio/` |
+
+Record them in the log the same way, with `B01` to `B03` as the question ID.
 
 ## How to run a check
 
