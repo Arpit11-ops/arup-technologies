@@ -1,3 +1,5 @@
+import { BEOSAM_STOREFRONT } from "./work";
+
 export type Service = {
   slug: string;
   name: string;
@@ -17,6 +19,31 @@ export type Service = {
     real: boolean;
     caption: string;
   };
+};
+
+export const MARKETPLACES = ["Amazon", "Flipkart", "Myntra", "AJIO"];
+
+export const MARKETPLACE_LISTINGS: Service = {
+  slug: "marketplace-listings",
+  name: "E-commerce marketplace listings",
+  short: `Product listings for ${MARKETPLACES.slice(0, -1).join(", ")} and ${MARKETPLACES.at(-1)}.`,
+  long: "We turn product data, images and stock-keeping units (SKUs) into marketplace-ready catalogues. We prepare new listings, improve existing ones and track what’s published or needs correction.",
+  included: [
+    "Catalogue cleanup, category mapping and required product attributes",
+    "Listing titles, descriptions, images and size or colour variants",
+    "SKU mapping and channel-specific bulk upload templates",
+    "Listing submissions through your seller accounts and fixes for validation errors",
+    "A handover tracker with listing links, status and outstanding platform requests",
+  ],
+  timing: "Scoped by marketplace, category and number of SKUs",
+  whatsappMessage: "Hi Arup, I’d like help listing my products on e-commerce marketplaces.",
+  mockup: {
+    src: BEOSAM_STOREFRONT.src,
+    alt: "The public Beosam storefront, a client project that included marketplace listing work",
+    frame: "monitor",
+    real: true,
+    caption: "Beosam · commerce project",
+  },
 };
 
 export const SERVICES: Service[] = [
@@ -105,11 +132,11 @@ export const SERVICES: Service[] = [
     timing: "MVPs 6–10 weeks · internal tools 3–6 weeks",
     whatsappMessage: "Hi Arup — I'd like to talk about software development.",
     mockup: {
-      src: "/mockups/picl.webp",
-      alt: "PICL — a 30-year IT integrator's marketing site rebuilt by Arup",
-      frame: "laptop",
+      src: "/work/hrms-dashboard-sanitized.webp",
+      alt: "Arup’s HR management dashboard showing workforce and attendance data from a sanitised demo",
+      frame: "monitor",
       real: true,
-      caption: "PICL · pid.co.in",
+      caption: "HR management system · sanitised demo",
     },
   },
   {
@@ -158,4 +185,5 @@ export const SERVICES: Service[] = [
       caption: "Content Studio · AI marketing OS",
     },
   },
+  MARKETPLACE_LISTINGS,
 ];

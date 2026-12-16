@@ -40,10 +40,8 @@ export function Footer() {
           </nav>
 
           <div className="flex flex-col gap-3 text-[14px] text-bone/65">
-            <span className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-bone/50">Working from</span>
-            <span>Bengaluru</span>
-            <span>Delhi NCR</span>
-            <span>Across India</span>
+            <span className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-bone/50">Availability</span>
+            <span>Working remotely worldwide</span>
           </div>
         </div>
 

@@ -18,7 +18,7 @@ import { SERVICES, type Service } from "@/lib/services";
 import { assetPath, whatsappHrefFor } from "@/lib/utils";
 import { motionEase } from "./motion-primitives";
 
-const VIDEO_PATHS: Record<string, string> = {
+const VIDEO_PATHS: Partial<Record<string, string>> = {
   websites: "/videos/services/websites.mp4",
   "digital-marketing": "/videos/services/digital-marketing.mp4",
   seo: "/videos/services/seo.mp4",
@@ -27,7 +27,7 @@ const VIDEO_PATHS: Record<string, string> = {
   ai: "/videos/services/ai-automation.mp4",
 };
 
-const POSTER_PATHS: Record<string, string> = {
+const POSTER_PATHS: Partial<Record<string, string>> = {
   websites: "/images/services/websites.webp",
   "digital-marketing": "/images/services/digital-marketing.webp",
   seo: "/images/services/seo.webp",
@@ -59,6 +59,7 @@ function useDesktopViewport() {
 function ServiceVideo({ service, active, priority = false }: { service: Service; active: boolean; priority?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion();
+  const videoPath = VIDEO_PATHS[service.slug];
 
   useEffect(() => {
     const video = videoRef.current;
@@ -74,12 +75,12 @@ function ServiceVideo({ service, active, priority = false }: { service: Service;
   return (
     <>
       <img
-        src={assetPath(POSTER_PATHS[service.slug])}
+        src={assetPath(POSTER_PATHS[service.slug] ?? service.mockup.src)}
         alt=""
         loading={priority ? "eager" : "lazy"}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <video
+      {videoPath && <video
         ref={videoRef}
         autoPlay={active && !reduced}
         loop
@@ -91,11 +92,11 @@ function ServiceVideo({ service, active, priority = false }: { service: Service;
       >
         {active && (
           <source
-            src={assetPath(VIDEO_PATHS[service.slug])}
+            src={assetPath(videoPath)}
             type="video/mp4"
           />
         )}
-      </video>
+      </video>}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,.12),transparent_48%,rgba(10,10,10,.78))]" />
       <div className="absolute inset-0 ring-1 ring-inset ring-bone/16" />
     </>
@@ -163,9 +164,10 @@ function DesktopServiceContent({ service, index }: { service: Service; index: nu
       transition={{ duration: 0.42, ease: motionEase }}
       className="flex h-full flex-col justify-center"
     >
-      <p className="text-[clamp(1.5rem,2.2vw,2.25rem)] font-medium leading-[1.08] tracking-[-0.035em] text-bone">
+      <Link href={`/services/${service.slug}/`} className="group block text-[clamp(1.5rem,2.2vw,2.25rem)] font-medium leading-[1.08] tracking-[-0.035em] text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
         {service.short}
-      </p>
+        <span className="mt-3 inline-flex items-center gap-2 text-[12px] font-bold text-ember underline underline-offset-4 opacity-80 transition-opacity group-hover:opacity-100">Read the service page <ArrowUpRight className="h-3.5 w-3.5" /></span>
+      </Link>
       <div className="mt-7 h-px bg-bone/18" />
       <p className="mt-6 max-w-[48ch] text-[14px] leading-[1.65] text-bone/62">{service.long}</p>
 
@@ -195,6 +197,11 @@ function DesktopServiceContent({ service, index }: { service: Service; index: nu
         <span>Start a {service.name.toLowerCase()} project</span>
         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </a>
+      {service.slug === "ai" ? (
+        <Link href="/ai-workflow-automation/" className="mt-3 inline-flex min-h-11 items-center text-[12px] font-bold text-bone underline underline-offset-4 hover:text-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
+          Explore the workflow approach
+        </Link>
+      ) : null}
     </motion.div>
   );
 }
@@ -209,7 +216,7 @@ function MobileService({ service, index }: { service: Service; index: number }) 
         <span className="text-ember">{serviceNumber(index)} / {totalServices}</span>
         <span className="text-bone/42">{service.name}</span>
       </div>
-      <h2 className="mt-5 max-w-[12ch] text-[clamp(2.8rem,13vw,4.6rem)] font-black leading-[0.9] tracking-[-0.045em] text-bone">
+      <h2 className="mt-5 max-w-[12ch] text-[clamp(2.5rem,10vw,4.2rem)] font-black leading-[0.9] tracking-[-0.045em] text-bone">
         {service.name}<span className="text-ember">.</span>
       </h2>
 
@@ -221,7 +228,10 @@ function MobileService({ service, index }: { service: Service; index: number }) 
         </span>
       </div>
 
-      <p className="mt-8 text-[1.35rem] font-medium leading-[1.12] tracking-[-0.025em] text-bone">{service.short}</p>
+      <Link href={`/services/${service.slug}/`} className="group mt-8 block text-[1.35rem] font-medium leading-[1.12] tracking-[-0.025em] text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
+        {service.short}
+        <span className="mt-3 inline-flex items-center gap-2 text-[12px] font-bold text-ember underline underline-offset-4">Read the service page <ArrowUpRight className="h-3.5 w-3.5" /></span>
+      </Link>
       <p className="mt-4 text-[15px] leading-[1.65] text-bone/62">{service.long}</p>
       <ul className="mt-7 border-y border-bone/14">
         {service.included.map((item) => (
@@ -241,6 +251,11 @@ function MobileService({ service, index }: { service: Service; index: number }) 
         <MessageCircle className="h-4 w-4" />
         Discuss this service
       </a>
+      {service.slug === "ai" ? (
+        <Link href="/ai-workflow-automation/" className="mt-3 inline-flex min-h-11 items-center text-[13px] font-bold text-bone underline underline-offset-4 hover:text-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
+          Explore the workflow approach
+        </Link>
+      ) : null}
     </article>
   );
 }
@@ -265,7 +280,7 @@ export function ServicesCylinder() {
 
   return (
     <>
-      <section ref={sectionRef} className="relative hidden h-[600svh] bg-onyx text-bone lg:block">
+      <section ref={sectionRef} className="relative hidden bg-onyx text-bone lg:block" style={{ height: `${SERVICES.length * 100}svh` }}>
         {SERVICES.map((service, index) => (
           <span key={service.slug} id={service.slug} className="absolute left-0 h-px w-px scroll-mt-0" style={{ top: `${index * 100}svh` }} />
         ))}
@@ -295,7 +310,7 @@ export function ServicesCylinder() {
                     <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-bone/52">
                       <span className="text-ember">{serviceNumber(activeIndex)}</span> / {activeService.name}
                     </p>
-                    <h2 className="mt-7 text-[clamp(3.25rem,5.2vw,5.8rem)] font-black leading-[0.86] tracking-[-0.05em] text-bone">
+                    <h2 className="mt-7 text-[clamp(2.8rem,4.8vw,5rem)] font-black leading-[0.86] tracking-[-0.05em] text-bone">
                       {activeService.name}<span className="text-ember">.</span>
                     </h2>
                   </motion.div>
@@ -352,3 +367,4 @@ export function ServicesCylinder() {
     </>
   );
 }
+

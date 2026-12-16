@@ -1,14 +1,16 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   Clock3,
+  Globe,
   Mail,
-  MapPin,
   MessageCircle,
 } from "lucide-react";
+import { HOSTING_INQUIRY_OPTIONS, HOSTING_RENEWAL_OPTIONS, HOSTING_SERVICE } from "@/lib/hosting";
 import { SERVICES } from "@/lib/services";
 import { CONTACT_EMAIL, WHATSAPP_HREF, cn } from "@/lib/utils";
 import {
@@ -27,7 +29,7 @@ const PROJECT_GOALS = [
 
 type ContactState = { ok: boolean; message: string } | null;
 
-function useContactForm(onSuccess?: () => void) {
+export function useContactForm(onSuccess?: () => void) {
   const [state, setState] = useState<ContactState>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const reduced = useReducedMotion();
@@ -40,11 +42,17 @@ function useContactForm(onSuccess?: () => void) {
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
     const company = String(formData.get("company") ?? "").trim();
-    const service = String(
+    const selectedService = String(
       formData.get("service") ?? "Not specified",
     ).trim();
+    const hostingPlan = HOSTING_INQUIRY_OPTIONS.find(({ value }) => value === selectedService);
+    const isHostingInquiry = Boolean(hostingPlan) || selectedService === HOSTING_SERVICE.name;
+    const service = hostingPlan?.billing === "monthly" ? `${selectedService} (monthly)` : selectedService;
+    const renewal = isHostingInquiry
+      ? HOSTING_RENEWAL_OPTIONS.find((option) => option === formData.get("hostingRenewal"))
+      : undefined;
     const goals = String(formData.get("goals") ?? "").trim();
-    const timeline = String(formData.get("timeline") ?? "").trim();
+    const timeline = renewal ? `Hosting renewal: ${renewal}` : String(formData.get("timeline") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
 
     if (!name || !email || !message) {
@@ -93,6 +101,12 @@ function useContactForm(onSuccess?: () => void) {
       }
 
       form.reset();
+      const serviceSlug = isHostingInquiry ? HOSTING_SERVICE.slug : SERVICES.find(({ name }) => name === selectedService)?.slug;
+      sendGAEvent("event", "generate_lead", {
+        method: "contact_form",
+        page_path: window.location.pathname,
+        ...(serviceSlug && { service_slug: serviceSlug }),
+      });
       onSuccess?.();
       setState({
         ok: true,
@@ -205,11 +219,11 @@ export function StandaloneContact() {
 
             <div className="flex min-h-36 flex-col justify-between py-6 md:pl-7">
               <span className="flex items-center gap-3 text-[13px] font-bold text-bone">
-                <MapPin className="h-4 w-4 text-ember" />
-                Studios
+                <Globe className="h-4 w-4 text-ember" />
+                Availability
               </span>
               <p className="max-w-[22ch] text-[22px] font-bold leading-tight text-bone">
-                Bengaluru + Delhi NCR
+                Working remotely worldwide
               </p>
             </div>
           </motion.div>
@@ -449,10 +463,10 @@ export function StandaloneContact() {
             </div>
           </div>
           <div className="flex min-h-24 flex-1 items-center gap-3 py-5 lg:pl-8">
-            <MapPin className="h-5 w-5 text-ember" />
+            <Globe className="h-5 w-5 text-ember" />
             <div>
               <p className="text-[13px] font-bold">
-                Bengaluru + Delhi NCR
+                Working remotely worldwide
               </p>
               <p className="mt-1 text-[12px] text-bone/68">
                 One team across product, growth, and automation
@@ -465,7 +479,7 @@ export function StandaloneContact() {
   );
 }
 
-export function EmbeddedContact() {
+export function EmbeddedContact({ prompt }: { prompt?: string } = {}) {
   const { handleSubmit, isSubmitting, shouldAnimate, state } = useContactForm();
   const titleReveal = useScrollReveal({ distance: 32, blur: 8 });
   const detailsReveal = useScrollReveal({ delay: 0.08, distance: 26 });
@@ -484,7 +498,7 @@ export function EmbeddedContact() {
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <motion.h2
           {...titleReveal}
-          className="max-w-[13ch] text-balance text-[clamp(3.2rem,7.4vw,6rem)] font-black leading-[0.89] tracking-[-0.04em] text-onyx"
+          className="max-w-[13ch] text-balance text-[clamp(2.8rem,6vw,5.2rem)] font-black leading-[0.89] tracking-[-0.04em] text-onyx"
         >
           Tell us what needs to move.
         </motion.h2>
@@ -496,9 +510,7 @@ export function EmbeddedContact() {
           >
             <div>
               <p className="max-w-[43ch] text-[17px] leading-[1.62] text-onyx/66">
-                Bring the messy version. A rough idea, an underperforming
-                campaign, a spreadsheet that became a product, or a stack that
-                stopped talking to itself.
+                {prompt ?? "Bring the messy version. A rough idea, an underperforming campaign, a spreadsheet that became a product, or a stack that stopped talking to itself."}
               </p>
               <p className="mt-5 max-w-[43ch] text-[15px] font-bold leading-[1.55] text-onyx">
                 The first conversation is free. No pitch deck and no

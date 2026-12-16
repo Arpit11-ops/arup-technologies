@@ -15,7 +15,7 @@ declare global {
  * the browser is idle keeps it out of the critical mobile path and avoids a
  * permanent animation loop on touch devices or data-saving connections.
  */
-export function SmoothScroll() {
+export function SmoothScroll({ wheelLerp }: { wheelLerp?: number } = {}) {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -39,8 +39,9 @@ export function SmoothScroll() {
       if (cancelled) return;
 
       const lenis = new Lenis({
-        duration: 1.05,
-        easing: (t: number) => 1 - Math.pow(1 - t, 3),
+        ...(wheelLerp === undefined
+          ? { duration: 1.05, easing: (t: number) => 1 - Math.pow(1 - t, 3) }
+          : { lerp: wheelLerp }),
         smoothWheel: true,
         touchMultiplier: 1,
         autoRaf: true,
@@ -77,7 +78,7 @@ export function SmoothScroll() {
       else window.clearTimeout(idleId);
       cleanup();
     };
-  }, []);
+  }, [wheelLerp]);
 
   return null;
 }

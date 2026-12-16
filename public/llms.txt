@@ -1,0 +1,36 @@
+# Arup Technologies
+
+> Arup Technologies is an independent digital studio working remotely with businesses worldwide on websites, Shopify, software, marketing, SEO, and workflow automation. Marketplace listing services cover brands selling through Indian marketplaces.
+
+## Services
+
+- [All services](https://www.aruptechnologies.com/services/)
+- [Website and Shopify development](https://www.aruptechnologies.com/services/websites/)
+- [Marketplace listing services](https://www.aruptechnologies.com/services/marketplace-listings/) for Amazon, Flipkart, Myntra, and AJIO
+- [Digital marketing](https://www.aruptechnologies.com/services/digital-marketing/)
+- [Search engine optimization](https://www.aruptechnologies.com/services/seo/)
+- [Custom software development](https://www.aruptechnologies.com/services/software/)
+- [Mobile app development](https://www.aruptechnologies.com/services/apps/)
+- [AI and workflow automation](https://www.aruptechnologies.com/services/ai/)
+
+## Work and process
+
+- [Project archive](https://www.aruptechnologies.com/work/)
+- [Beosam Shopify and marketplace listings](https://www.aruptechnologies.com/work/beosam/#marketplace-listings)
+- [How we work](https://www.aruptechnologies.com/how-we-work/)
+- [About the studio](https://www.aruptechnologies.com/about/)
+
+## Buyer guides
+
+- [Marketplace product listing checklist](https://www.aruptechnologies.com/guides/marketplace-catalogue-checklist/)
+- [Shopify store redesign checklist](https://www.aruptechnologies.com/guides/shopify-redesign-checklist/)
+
+## Contact
+
+- [Request a free discovery call or send a project brief](https://www.aruptechnologies.com/contact/). Arup confirms the call time on WhatsApp.
+- [Email Arup Technologies](mailto:contact@aruptechnologies.com)
+
+## Optional
+
+- [Public agent guide](https://www.aruptechnologies.com/AGENTS.md)
+- [Sitemap](https://www.aruptechnologies.com/sitemap.xml)

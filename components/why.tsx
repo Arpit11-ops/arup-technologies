@@ -30,7 +30,7 @@ export function Why() {
       <div className="signal-contours-light pointer-events-none absolute inset-0 opacity-70" />
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-8 lg:grid-cols-[0.4fr_0.6fr] lg:items-end">
-          <h2 className="max-w-[12ch] text-balance text-[clamp(2.6rem,5vw,5rem)] font-black leading-[0.9] tracking-[-0.04em]">
+          <h2 className="max-w-[12ch] text-balance text-[clamp(2.4rem,4.8vw,4.6rem)] font-black leading-[0.9] tracking-[-0.04em]">
             An operating system designed for outcomes.
           </h2>
           <p className="max-w-[52ch] text-[15px] leading-[1.65] text-ink-muted lg:justify-self-end">
@@ -86,3 +86,4 @@ export function Why() {
     </section>
   );
 }
+

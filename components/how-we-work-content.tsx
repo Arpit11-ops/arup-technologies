@@ -195,7 +195,7 @@ function StageStack() {
           {...headingReveal}
           className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end"
         >
-          <h2 className="max-w-[10ch] text-balance text-[clamp(2.9rem,6vw,5.4rem)] font-black leading-[0.91] tracking-[-0.04em]">
+          <h2 className="max-w-[10ch] text-balance text-[clamp(2.6rem,5.2vw,4.9rem)] font-black leading-[0.91] tracking-[-0.04em]">
             Four stages. No mystery.
           </h2>
           <p className="max-w-[48ch] text-pretty text-[16px] font-medium leading-[1.65] text-onyx/66 lg:justify-self-end">
@@ -224,7 +224,7 @@ function StagePanel({ stage, index }: { stage: Stage; index: number }) {
       className="mb-6 border border-onyx/20 bg-bone shadow-[0_-12px_32px_rgba(10,10,10,.05)] lg:sticky"
     >
       <div className="grid gap-8 border-b border-onyx/16 px-5 py-6 sm:px-8 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:px-10">
-        <span className="text-[clamp(2.8rem,5vw,5rem)] font-black leading-none tracking-[-0.04em]">
+        <span className="text-[clamp(2.5rem,4.8vw,4.6rem)] font-black leading-none tracking-[-0.04em]">
           {String(index + 1).padStart(2, "0")}
         </span>
         <h3 className="text-[clamp(2rem,4vw,3.6rem)] font-black leading-none tracking-[-0.035em]">
@@ -478,7 +478,7 @@ function Deliverables() {
     <section className="bg-bone py-24 text-onyx lg:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <motion.div {...headingReveal} className="grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-end">
-          <h2 className="max-w-[12ch] text-balance text-[clamp(2.9rem,6vw,5.4rem)] font-black leading-[0.91] tracking-[-0.04em]">
+          <h2 className="max-w-[12ch] text-balance text-[clamp(2.6rem,5.2vw,4.9rem)] font-black leading-[0.91] tracking-[-0.04em]">
             Every stage ends with something useful.
           </h2>
           <p className="max-w-[44ch] text-pretty text-[16px] font-medium leading-[1.65] text-onyx/66 lg:justify-self-end">
@@ -534,3 +534,4 @@ function Deliverable({
     </motion.article>
   );
 }
+
