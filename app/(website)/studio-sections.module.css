@@ -19,6 +19,8 @@
 .sectionAside { width: min(100%, 34ch); flex-shrink: 0; }
 .sectionAside p { color: var(--muted); font-size: 16px; line-height: 1.48; }
 .sectionAside a { margin-top: 8px; }
+.sectionLinks { display: grid; justify-items: start; margin-top: 8px; }
+.sectionLinks a { margin-top: 0; }
 
 .heading {
   max-width: 15ch;

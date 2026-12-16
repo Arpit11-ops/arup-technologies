@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import GlassFolder from "@/components/community/glass-folder-cards";
 import { LANDING_WORK, WORK_PROJECTS } from "@/lib/work";
 import { StudioDeviceScene, studioDeviceScenes, type StudioDeviceMockup } from "./studio-device-scene";
-import { studioHref, studioProjectHref } from "./studio-links";
+import { studioHref, studioProjectHref, studioServiceHref } from "./studio-links";
 import studio from "./studio.module.css";
 import styles from "./studio-sections.module.css";
 
@@ -70,7 +70,11 @@ export function StudioWork({ archive = false }: { archive?: boolean }) {
         </div>
         <div className={styles.sectionAside}>
           <p>Explore our website, e-commerce, SaaS and internal software projects.</p>
-          <Link href={studioHref("work")} className={studio.textLink}>Open the work archive <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <div className={styles.sectionLinks}>
+            <Link href={studioHref("work")} className={studio.textLink}>Open the work archive <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <Link href={studioServiceHref("websites")} className={studio.textLink}>Shopify redesign and website development <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <Link href={studioServiceHref("ai")} className={studio.textLink}>AI workflow automation services <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          </div>
         </div>
       </div>}
 
