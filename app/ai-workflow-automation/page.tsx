@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/work/content-studio-product-system.webp",
-        alt: "Content Studio product system with human review workflow",
+        alt: "Concept artwork of a Content Studio workspace",
       },
     ],
   },
@@ -245,7 +245,7 @@ export default function AIWorkflowAutomationPage() {
             <div className="relative aspect-[1.56] overflow-hidden bg-slate">
               <Image
                 src="/work/content-studio-product-system.webp"
-                alt="Content Studio product system shown across desktop and tablet with a human review workflow"
+                alt="Concept artwork of a Content Studio workspace across desktop and tablet"
                 fill
                 sizes="(min-width: 1024px) 48vw, 100vw"
                 className="object-cover"
@@ -256,10 +256,11 @@ export default function AIWorkflowAutomationPage() {
                 A real system, with review built in.
               </h2>
               <p className="mt-6 max-w-[52ch] text-[16px] leading-[1.7] text-ink-muted">
-                Content Studio connects planning, production, claims review,
-                assets, and performance signals in one AI-assisted marketing
-                operations system. Arup&apos;s role covered product strategy,
-                workflow design, interface design, and development.
+                Content Studio is the AI content system Arup built and runs for
+                Brahhm&apos;s organic food brands. It writes from verified product
+                facts, checks every claim against food-advertising rules, keeps
+                each brand&apos;s rules separate, and stops for the founder&apos;s
+                approval before images or reels are made.
               </p>
               <Link href="/work/content-studio/" className="mt-7 inline-flex min-h-12 items-center gap-2 text-[14px] font-bold text-ember-deep underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
                 Explore how Content Studio works <ArrowUpRight className="h-4 w-4" />

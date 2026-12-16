@@ -9,7 +9,7 @@ import { StudioDetailMedia, StudioDetails, StudioInnerHero } from "../../studio-
 import { StudioContact } from "../../studio-sections";
 import { studioHref, studioProjectHref, studioServiceHref } from "../../studio-links";
 import styles from "../../studio-inner.module.css";
-import { BEOSAM_DESCRIPTION, BEOSAM_FAQS, BEOSAM_INTRO, BEOSAM_TITLE, BeosamCaseStudy } from "./beosam-case-study";
+import { CASE_STUDIES } from "./case-studies";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = WORK_PROJECTS.find((item) => item.slug === slug);
   if (!project) return {};
-  const isBeosam = slug === "beosam";
-  return siteMetadata({ path: studioProjectHref(slug), title: isBeosam ? BEOSAM_TITLE : `${project.name} | Arup Technologies`, description: isBeosam ? BEOSAM_DESCRIPTION : project.summary, image: project.media[0] });
+  const study = CASE_STUDIES[slug];
+  return siteMetadata({ path: studioProjectHref(slug), title: study?.title ?? `${project.name} | Arup Technologies`, description: study?.description ?? project.summary, image: project.media[0] });
 }
 
 export default async function StudioProjectPage({ params }: Props) {
@@ -28,8 +28,8 @@ export default async function StudioProjectPage({ params }: Props) {
   const project = WORK_PROJECTS.find((item) => item.slug === slug);
   if (!project) notFound();
   const [cover, ...more] = project.media;
-  const isBeosam = slug === "beosam";
-  const description = isBeosam ? BEOSAM_INTRO : project.summary;
+  const study = CASE_STUDIES[slug];
+  const description = study?.intro ?? project.summary;
 
   return (
     <>
@@ -50,7 +50,7 @@ export default async function StudioProjectPage({ params }: Props) {
           ...(project.liveHref && { sameAs: project.liveHref }),
         }}
       />
-      {isBeosam && <StructuredData data={faqPageData(BEOSAM_FAQS)} />}
+      {study && study.faqs.length > 0 && <StructuredData data={faqPageData(study.faqs)} />}
       <StudioInnerHero label={project.category} title={project.name} description={description}>
         <Link href={studioHref("work")}>Back to work</Link>
         {project.liveHref && <a href={project.liveHref} target="_blank" rel="noopener noreferrer">View live project ↗</a>}
@@ -60,11 +60,7 @@ export default async function StudioProjectPage({ params }: Props) {
         <p>{project.role}</p>
         <ul>{project.services.map((service) => <li key={service}>{service}</li>)}</ul>
       </StudioDetails>
-      {isBeosam && <BeosamCaseStudy />}
-      {slug === "content-studio" && <StudioDetails label="Further reading" title="Plan a workflow like this.">
-        <Link href={studioServiceHref("ai")}>AI workflow automation services</Link>
-        <Link href="/ai-workflow-automation/">Guide to choosing what to automate</Link>
-      </StudioDetails>}
+      {study && <study.Body />}
       {(slug === "hrms" || slug === "employee-management-system") && <StudioDetails label="Related service" title="Build a tool for your team.">
         <Link href={studioServiceHref("software")}>Custom software and internal tools</Link>
       </StudioDetails>}

@@ -112,10 +112,10 @@ export const LANDING_WORK: LandingWorkProject[] = [
     name: "Content Studio",
     shortName: "Content Studio",
     category: "AI product system",
-    role: "Product strategy, workflow design, interface design, and development.",
+    role: "Product strategy, AI workflow design, development and day-to-day operation.",
     media: {
       src: "/work/content-studio-product-system.webp",
-      alt: "Content Studio shown across desktop and tablet with its human-review workflow",
+      alt: "Concept artwork of a Content Studio workspace across desktop and tablet",
     },
   },
 ];
@@ -190,27 +190,52 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     slug: "content-studio",
     name: "Content Studio",
-    category: "AI product system",
+    category: "AI content workflow",
     summary:
-      "An AI-assisted marketing operations system that connects planning, production, claims review, assets, and performance signals.",
-    role: "Product strategy, workflow design, interface design, and development.",
-    services: ["Product strategy", "AI workflow design", "Product development"],
+      "An AI content production system for Brahhm’s organic food brands, with a claims check and founder approval before anything is made.",
+    role: "Product strategy, AI workflow design, development and day-to-day operation.",
+    services: ["AI workflow design", "Claims-safe content", "Content operations"],
     group: "Software",
     media: [
       {
         src: "/work/content-studio-product-system.webp",
-        alt: "Content Studio shown across desktop and tablet with its human-review workflow",
+        alt: "Concept artwork of a Content Studio workspace across desktop and tablet",
         width: 1568,
         height: 1003,
       },
       {
         src: "/work/snapshots/content-studio-office.webp",
-        alt: "Content Studio’s dashboard shown on a laptop in a studio workspace",
+        alt: "Concept artwork of Content Studio on a laptop in a studio workspace",
         width: 1008,
         height: 672,
       },
     ],
     featured: true,
+  },
+  {
+    slug: "editing-studio",
+    name: "Editing Studio",
+    category: "Video and motion",
+    summary:
+      "Arup’s studio for video ads, reels and brand films, with motion built in code, AI footage where it helps, and checks before every delivery.",
+    role: "Studio design, tooling and production of every piece.",
+    services: ["Video ads", "Reels", "Motion graphics"],
+    group: "Marketing",
+    media: [
+      {
+        src: "/work/editing-studio-arup-film.webp",
+        alt: "Frame from Arup Technologies’ capability film, made in Editing Studio, reading Ideas into infrastructure",
+        width: 1080,
+        height: 1080,
+      },
+      {
+        src: "/work/editing-studio-contact-sheet.webp",
+        alt: "Contact sheet of frames from Arup’s capability film, used to check every beat before rendering",
+        width: 1120,
+        height: 984,
+      },
+    ],
+    featured: false,
   },
   {
     slug: "campaign-creative",

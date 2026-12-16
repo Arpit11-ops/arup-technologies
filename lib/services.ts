@@ -179,10 +179,10 @@ export const SERVICES: Service[] = [
     whatsappMessage: "Hi Arup — I'd like to talk about AI / workflow automation.",
     mockup: {
       src: "/mockups/content-studio.webp",
-      alt: "Content Studio — AI marketing OS Arup builds with human-review guardrails",
+      alt: "Concept artwork of Content Studio, the AI content system Arup runs with founder approval",
       frame: "monitor",
-      real: true,
-      caption: "Content Studio · AI marketing OS",
+      real: false,
+      caption: "Content Studio · concept artwork",
     },
   },
   MARKETPLACE_LISTINGS,
