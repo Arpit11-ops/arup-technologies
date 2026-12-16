@@ -309,8 +309,12 @@ its old "pending implementation" status still applies.
   purple gradients, glassmorphism, and bouncing motion.
 - Generated Arup capability studies tell service stories and must remain
   labeled as studies. The Work archive uses authentic project imagery and
-  states the precise role Arup played. Beosam is labeled as ongoing Shopify
-  operations for a store built by another team.
+  states the precise role Arup played. Beosam: Arup designed and built the
+  live Shopify theme (live since 9 October 2026, replacing the previous
+  theme), built its own bag drawer so no cart app is needed, handles the
+  marketplace listings, and maintains the store on an ongoing basis
+  (owner-confirmed 16 December 2026). Older notes calling it a store built
+  by another team are wrong. Case studies publish no client figures.
 - Respect reduced-motion preferences, visible keyboard focus, readable
   contrast, and honest image alt text. Use `design/brand.md`, `PRODUCT.md`,
   and `DESIGN.md` for brand and design details.
