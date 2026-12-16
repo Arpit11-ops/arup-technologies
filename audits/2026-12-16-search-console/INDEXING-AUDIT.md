@@ -58,6 +58,6 @@ Indexing was also requested on 16 Dec for `/work/content-studio/` and `/work/beo
    - Add the website link to the Instagram, Threads and X profiles, and the Facebook page.
    - Ask Beosam and Brahhm for a credit link ("Website by Arup Technologies") in their site footers or About pages.
    - Create a Google Business Profile if eligible, and check Shopify Partner Directory eligibility.
-3. **Strengthen internal links to the two unindexed services.** Link `/services/ai/` and `/services/websites/` from the homepage and the How we work page, the two most-linked pages.
+3. **Strengthen internal links to the two unindexed services.** Done 16 Dec for the homepage: descriptive links beside Selected work. The How we work page is still to do.
 4. **Leave the "failed" validations alone.** The redirect and asset groups are correct as they are.
-5. **Stop deploying unchanged files.** Every deploy rewrites every file, so every page reports a new `Last-Modified` date even when nothing changed. Copy only changed files (`rsync --checksum`) so the dates stay meaningful.
+5. **Stop deploying unchanged files.** Deploys now use `rsync --checksum` (from 16 Dec), so unchanged files keep their date. A change to shared CSS or JavaScript still touches every page, because every page references the new file name.
